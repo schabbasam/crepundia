@@ -22,7 +22,7 @@ void setup() {
     Serial.begin(115200);
     Wire.begin(SDA_PIN, SCL_PIN);
     // reset screen: true, automatically call Wire.begin: false (we just did)
-    if (!display.begin(SSD1306_SWITCHCAPVCC, 0x3C, true, false)) {
+    if (!display.begin(SSD1306_SWITCHCAPVCC, 0x3D, true, false)) {
         Serial.println("display did not start properly!");
         for (;;);
     }
