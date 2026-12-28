@@ -18,11 +18,18 @@ const uint8_t SCL_PIN = 4;
 // -1 = no reset pin
 Adafruit_SSD1306 display(WIDTH, HEIGHT, &Wire, -1);
 
+void drawRect(int x, int y, int w, int h, bool pressed, int radius = 5) {
+    if (pressed)
+        display.fillRoundRect(x, y, w, h, radius, SSD1306_WHITE);
+    else
+        display.drawRoundRect(x, y, w, h, radius, SSD1306_WHITE);
+}
+
 void setup() {
     Serial.begin(115200);
     Wire.begin(SDA_PIN, SCL_PIN);
     // reset screen: true, automatically call Wire.begin: false (we just did)
-    if (!display.begin(SSD1306_SWITCHCAPVCC, 0x3D, true, false)) {
+    if (!display.begin(SSD1306_SWITCHCAPVCC, 0x3C, true, false)) {
         Serial.println("display did not start properly!");
         for (;;);
     }
@@ -45,4 +52,22 @@ void loop() {
             Serial.printf("button %u pressed\n", i);
         }
     }
+
+    bool held = BUTTONS[UP].isPressed();
+
+    static bool last = false;
+    if (held != last) {
+        Serial.printf("up held: %d\n", held);
+        last = held;
+    }
+
+    display.clearDisplay();
+    drawRect(33, 1, 20, 20, held);
+
+    // debug text
+    display.setTextColor(SSD1306_WHITE);
+    display.setCursor(0, 40);
+    display.print(held ? "held" : "not held");
+
+    display.display();
 }
