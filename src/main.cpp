@@ -2,11 +2,13 @@
 #include <Adafruit_GFX.h>
 #include <Adafruit_SSD1306.h>
 #include <Arduino.h>
+#include <Bounce2.h>
 #include <Wire.h>
 
 // ---- constants and pins ----
 enum Button { UP, DOWN, LEFT, RIGHT, A, B, C, BTN_COUNT };
 const uint8_t BTN_PINS[BTN_COUNT] = {25, 13, 17, 12, 32, 15, 27};
+Bounce2::Button BUTTONS[BTN_COUNT];
 
 // screen
 const uint8_t WIDTH = 128;
@@ -24,9 +26,23 @@ void setup() {
         Serial.println("display did not start properly!");
         for (;;);
     }
+
+    for (uint8_t i = 0; i < BTN_COUNT; i++) {
+        // pin reads HIGH when idle and LOW when pressed
+        pinMode(BTN_PINS[i], INPUT_PULLUP);
+
+        // Bounce2 filters false pressed (like a capacitor)
+        BUTTONS[i].attach(BTN_PINS[i], INPUT_PULLUP);
+        BUTTONS[i].interval(25);  // debounce interval 25ms
+        BUTTONS[i].setPressedState(LOW);
+    }
 }
 
 void loop() {
-    Serial.println("just a test");
-    delay(1000);
+    for (uint8_t i = 0; i < BTN_COUNT; i++) {
+        BUTTONS[i].update();
+        if (BUTTONS[i].pressed()) {
+            Serial.printf("button %u pressed\n", i);
+        }
+    }
 }
