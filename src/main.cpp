@@ -18,7 +18,8 @@ const uint8_t SCL_PIN = 4;
 // -1 = no reset pin
 Adafruit_SSD1306 display(WIDTH, HEIGHT, &Wire, -1);
 
-void drawRect(int x, int y, int w, int h, bool pressed, int radius = 5) {
+void drawRect(int x, int y, bool pressed, int w = 20, int h = 20,
+              int radius = 5) {
     if (pressed)
         display.fillRoundRect(x, y, w, h, radius, SSD1306_WHITE);
     else
@@ -53,21 +54,16 @@ void loop() {
         }
     }
 
-    bool held = BUTTONS[UP].isPressed();
-
-    static bool last = false;
-    if (held != last) {
-        Serial.printf("up held: %d\n", held);
-        last = held;
-    }
-
     display.clearDisplay();
-    drawRect(33, 1, 20, 20, held);
 
-    // debug text
-    display.setTextColor(SSD1306_WHITE);
-    display.setCursor(0, 40);
-    display.print(held ? "held" : "not held");
+    drawRect(33, 1, BUTTONS[UP].isPressed());
+    drawRect(12, 22, BUTTONS[LEFT].isPressed());
+    drawRect(54, 22, BUTTONS[RIGHT].isPressed());
+    drawRect(33, 43, BUTTONS[DOWN].isPressed());
+
+    drawRect(96, 1, BUTTONS[A].isPressed());
+    drawRect(96, 22, BUTTONS[B].isPressed());
+    drawRect(96, 43, BUTTONS[C].isPressed());
 
     display.display();
 }
