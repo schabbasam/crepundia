@@ -1,8 +1,12 @@
 
-#include <Adafruit_GFX.h>
-#include <Adafruit_SSD1306.h>
-#include <Wire.h>
+#include <Arduino.h>
 
-void setup() {}
+void setup() {
+    Serial.begin(115200);
+    Serial.println("---- started serial ----");
+}
 
-void loop() {}
+void loop() {
+    Serial.println("just a test");
+    delay(1000);
+}

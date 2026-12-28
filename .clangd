@@ -1,0 +1,6 @@
+# Created by nvim esp32 setup. clangd only; firmware builds are unaffected.
+CompileFlags:
+  BuiltinHeaders: QueryDriver
+  Remove:
+    - "-m*"
+    - "-f*"
