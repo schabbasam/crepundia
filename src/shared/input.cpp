@@ -17,6 +17,14 @@ void InputManager::update() {
     }
 }
 
+void InputManager::begin() {
+    for (uint8_t i = 0; i < index(Button::COUNT); i++) {
+        buttons[i].attach(BTN_PINS[i], INPUT_PULLUP);
+        buttons[i].interval(DEBOUNCE_MS);
+        buttons[i].setPressedState(LOW);
+    }
+}
+
 // getter functions
 bool InputManager::pressed(Button button) const {
     return states[index(button)].pressed;

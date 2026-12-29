@@ -25,6 +25,7 @@ struct ButtonState {
 class InputManager {
    public:
     void update();
+    void begin();
 
     // const promises that the function won't change InputManager
     bool pressed(Button button) const;

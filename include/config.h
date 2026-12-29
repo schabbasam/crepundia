@@ -6,7 +6,7 @@
 // constexpr means the compiler knows the value already at compile time
 
 // ---- buttons ----
-enum Button { UP, DOWN, LEFT, RIGHT, A, B, C, BTN_COUNT };
+constexpr uint8_t BTN_COUNT = 7;
 constexpr uint8_t BTN_PINS[BTN_COUNT] = {25, 13, 17, 12, 32, 15, 27};
 constexpr uint8_t DEBOUNCE_MS = 15;
 
