@@ -36,23 +36,35 @@ constexpr uint32_t FRAME_MS = 33;  // about 30 fps
 float square_x = (WIDTH - SQUARE_SIZE) / 2.0f;
 float square_y = (HEIGHT - SQUARE_SIZE) / 2.0f;
 
-uint32_t last_ms = 0;
-uint32_t next_frame = 0;
+uint32_t last_move_ms = 0;
+bool started = false;
+
+float wrap(float value, float max) {
+    // float modulo, result is in (-max, max)
+    value = fmodf(value, max);
+    // push negative results
+    if (value < 0.0f) value += max;
+    return value;
+}
 
 void moveAndDrawSquare(uint8_t speed = 1, uint8_t size = 20) {
-    // delta is time since last call
     uint32_t now = millis();
-    uint32_t delta = (uint32_t)(now - last_ms);
 
-    // save current time for the next iteration
-    last_ms = now;
-
+    // handling the startup differently
+    // because delta can't be calculated with last_move_ms
+    uint32_t delta;
+    if (!started) {
+        started = true;
+        delta = FRAME_MS;
+        last_move_ms = now;
+    } else {
+        delta = now - last_move_ms;
+        // frame time limiter
+        if (delta < FRAME_MS) return;
+        last_move_ms = now;
+    }
     // clamp the delta to 100ms so the square doesn't jump around
     if (delta > 100) delta = 100;
-
-    // frame limiting
-    if (delta < FRAME_MS) return;
-    last_ms = now + FRAME_MS;
 
     // ---- input ----
     float mx = 0.0f;
@@ -64,16 +76,24 @@ void moveAndDrawSquare(uint8_t speed = 1, uint8_t size = 20) {
     if (BUTTONS[LEFT].isPressed()) mx -= 1.0f;
     if (BUTTONS[RIGHT].isPressed()) mx += 1.0f;
 
+    // normalize diagonal
     if (mx != 0.0f && my != 0.0f) {
+        constexpr float SQUARE_ROOT_OF_2 = 0.70710678f;
+        mx *= SQUARE_ROOT_OF_2;
+        my *= SQUARE_ROOT_OF_2;
     }
 
     // ---- move ----
-    float delta_sec = delta / 1000.0f;
-    square_x += mx * speed * delta_sec;
-    square_y += my * speed * delta_sec;
+    float delta_sec = (float)delta / 1000.0f;
+    square_x += mx * (float)speed * delta_sec;
+    square_y += my * (float)speed * delta_sec;
 
-    // somehow scroll through the border and come out from the other side
+    // wrap
+    square_x = wrap(square_x, (float)WIDTH);
+    square_y = wrap(square_y, (float)HEIGHT);
 
+    // ---- draw ----
+    // the values are only rounded to ints here
     display.fillRect((int)square_x, (int)square_y, (int)SQUARE_SIZE,
                      (int)SQUARE_SIZE, SSD1306_WHITE);
 }
