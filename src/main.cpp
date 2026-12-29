@@ -124,6 +124,6 @@ void loop() {
     }
 
     display.clearDisplay();
-    drawButtonTest();
+    moveAndDrawSquare();
     display.display();
 }
