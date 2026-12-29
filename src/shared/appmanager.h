@@ -13,5 +13,5 @@ class AppManager {
    private:
     // pointer to the currently active app
     // nullptr means no app is active
-    App* currentApp = nullptr;
+    App* current_app = nullptr;
 };
