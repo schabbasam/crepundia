@@ -8,7 +8,7 @@
 // ---- buttons ----
 enum Button { UP, DOWN, LEFT, RIGHT, A, B, C, BTN_COUNT };
 constexpr uint8_t BTN_PINS[BTN_COUNT] = {25, 13, 17, 12, 32, 15, 27};
-constexpr uint8_t DEBOUNCE_MS = 25;
+constexpr uint8_t DEBOUNCE_MS = 15;
 
 // ---- screen ----
 constexpr uint8_t WIDTH = 128;

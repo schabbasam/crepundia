@@ -30,7 +30,7 @@ void drawButtonTest() {
 }
 
 constexpr float SQUARE_SIZE = 20.0f;
-constexpr uint32_t FRAME_MS = 33;  // about 30 fps
+constexpr uint32_t FRAME_MS = 33;  // about 60 fps
 
 // center the square at the start
 float square_x = (WIDTH - SQUARE_SIZE) / 2.0f;
@@ -94,14 +94,29 @@ bool moveAndDrawSquare(uint8_t speed = 30) {
 
     // ---- draw ----
     // the values are only rounded to ints here
-    display.fillRect((int)square_x, (int)square_y, (int)SQUARE_SIZE,
-                     (int)SQUARE_SIZE, SSD1306_WHITE);
+
+    int sx = (int)square_x;
+    int sy = (int)square_y;
+    int s = (int)SQUARE_SIZE;
+
+    // the square itself
+    display.fillRect(sx, sy, s, s, SSD1306_WHITE);
+
+    // copies that appear on the exact opposite side of the screen
+    if (sx + s > WIDTH) display.fillRect(sx - WIDTH, sy, s, s, SSD1306_WHITE);
+    if (sy + s > HEIGHT) display.fillRect(sx, sy - HEIGHT, s, s, SSD1306_WHITE);
+
+    // if square goes through the corner
+    if (sx + s > WIDTH && sy + s > HEIGHT)
+        display.fillRect(sx - WIDTH, sy - HEIGHT, s, s, SSD1306_WHITE);
+
     return true;
 }
 
 void setup() {
     Serial.begin(115200);
     Wire.begin(SDA_PIN, SCL_PIN);
+    Wire.setClock(1000000);  // 1 million Hz because why not
     // reset screen: true, automatically call Wire.begin: false (we just did)
     if (!display.begin(SSD1306_SWITCHCAPVCC, SCREEN_ADDR, true, false)) {
         Serial.println("display did not start properly!");
