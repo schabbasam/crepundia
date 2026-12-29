@@ -1,6 +1,6 @@
 #include "input.h"
 
-#include "../../include/config.h"
+#include "config.h"
 
 uint8_t InputManager::index(Button button) {
     return static_cast<uint8_t>(button);
