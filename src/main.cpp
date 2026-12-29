@@ -29,6 +29,63 @@ void drawButtonTest() {
     drawRect(96, 43, BUTTONS[C].isPressed());
 }
 
+constexpr float SQUARE_SIZE = 20.0f;
+constexpr uint32_t FRAME_MS = 33;
+float square_x = (WIDTH - SQUARE_SIZE) / 2.0f;
+float square_y = (HEIGHT - SQUARE_SIZE) / 2.0f;
+
+uint32_t last_ms = 0;
+uint32_t next_frame = 0;
+
+void moveAndDrawSquare(uint8_t speed = 1, uint8_t size = 20) {
+    uint32_t now = millis();
+    uint32_t delta = (uint32_t)(now - last_ms);
+    last_ms = now;
+    if (delta > 100) delta = 100;
+
+    if ((uint32_t)(now - next_frame) < FRAME_MS) {
+        return;
+    }
+    next_frame = now + FRAME_MS;
+
+    // ---- input ----
+    int8_t movement_x = 0;
+    int8_t movement_y = 0;
+
+    if (BUTTONS[UP].isPressed()) {
+        movement_y = -1;
+    } else if (BUTTONS[DOWN].isPressed()) {
+        movement_y = 1;
+    } else {
+        movement_y = 0;
+    }
+
+    if (BUTTONS[LEFT].isPressed()) {
+        movement_x = -1;
+    } else if (BUTTONS[RIGHT].isPressed()) {
+        movement_x = 1;
+    } else {
+        movement_x = 0;
+    }
+
+    // ---- vector + normalize ----
+    float mx = (float)movement_x;
+    float my = (float)movement_y;
+
+    if (mx != 0.0f && my != 0.0f) {
+    }
+
+    // ---- move ----
+    float delta_sec = delta / 1000.0f;
+    square_x += mx * speed * delta_sec;
+    square_y += my * speed * delta_sec;
+
+    // somehow scroll through the border and come out from the other side
+
+    display.fillRect((int)square_x, (int)square_y, (int)SQUARE_SIZE,
+                     (int)SQUARE_SIZE, SSD1306_WHITE);
+}
+
 void setup() {
     Serial.begin(115200);
     Wire.begin(SDA_PIN, SCL_PIN);
@@ -52,9 +109,6 @@ void setup() {
 void loop() {
     for (uint8_t i = 0; i < BTN_COUNT; i++) {
         BUTTONS[i].update();
-        if (BUTTONS[i].pressed()) {
-            Serial.printf("button %u pressed\n", i);
-        }
     }
 
     display.clearDisplay();
