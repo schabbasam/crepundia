@@ -30,7 +30,9 @@ void drawButtonTest() {
 }
 
 constexpr float SQUARE_SIZE = 20.0f;
-constexpr uint32_t FRAME_MS = 33;
+constexpr uint32_t FRAME_MS = 33;  // about 30 fps
+
+// center the square at the start
 float square_x = (WIDTH - SQUARE_SIZE) / 2.0f;
 float square_y = (HEIGHT - SQUARE_SIZE) / 2.0f;
 
@@ -38,39 +40,29 @@ uint32_t last_ms = 0;
 uint32_t next_frame = 0;
 
 void moveAndDrawSquare(uint8_t speed = 1, uint8_t size = 20) {
+    // delta is time since last call
     uint32_t now = millis();
     uint32_t delta = (uint32_t)(now - last_ms);
+
+    // save current time for the next iteration
     last_ms = now;
+
+    // clamp the delta to 100ms so the square doesn't jump around
     if (delta > 100) delta = 100;
 
-    if ((uint32_t)(now - next_frame) < FRAME_MS) {
-        return;
-    }
-    next_frame = now + FRAME_MS;
+    // frame limiting
+    if (delta < FRAME_MS) return;
+    last_ms = now + FRAME_MS;
 
     // ---- input ----
-    int8_t movement_x = 0;
-    int8_t movement_y = 0;
+    float mx = 0.0f;
+    float my = 0.0f;
 
-    if (BUTTONS[UP].isPressed()) {
-        movement_y = -1;
-    } else if (BUTTONS[DOWN].isPressed()) {
-        movement_y = 1;
-    } else {
-        movement_y = 0;
-    }
-
-    if (BUTTONS[LEFT].isPressed()) {
-        movement_x = -1;
-    } else if (BUTTONS[RIGHT].isPressed()) {
-        movement_x = 1;
-    } else {
-        movement_x = 0;
-    }
-
-    // ---- vector + normalize ----
-    float mx = (float)movement_x;
-    float my = (float)movement_y;
+    // left + right or up + down cancel each other
+    if (BUTTONS[UP].isPressed()) my -= 1.0f;
+    if (BUTTONS[DOWN].isPressed()) my += 1.0f;
+    if (BUTTONS[LEFT].isPressed()) mx -= 1.0f;
+    if (BUTTONS[RIGHT].isPressed()) mx += 1.0f;
 
     if (mx != 0.0f && my != 0.0f) {
     }
