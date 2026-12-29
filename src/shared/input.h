@@ -1,5 +1,8 @@
 #pragma once
 
+#include <Arduino.h>
+#include <Bounce2.h>
+
 enum class Button {
     UP,
     DOWN,
@@ -29,7 +32,10 @@ class InputManager {
     bool justReleased(Button button) const;
 
    private:
-    // array with one ButtonState per button
+    // one Bounce2 object and one ButtonState per button
     // explicitly turn enum value (int) into array index
-    ButtonState states[static_cast<int>(Button::COUNT)];
+    ButtonState states[static_cast<uint8_t>(Button::COUNT)];
+    Bounce2::Button buttons[static_cast<uint8_t>(Button::COUNT)];
+
+    static uint8_t index(Button button);
 };
