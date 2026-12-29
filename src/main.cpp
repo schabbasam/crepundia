@@ -6,6 +6,9 @@
 #include <Wire.h>
 
 #include "config.h"
+#include "shared/input.h"
+
+InputManager input;
 
 Bounce2::Button BUTTONS[BTN_COUNT];
 Adafruit_SSD1306 display(WIDTH, HEIGHT, &Wire, RESET_PIN);
@@ -19,14 +22,14 @@ void drawRect(int x, int y, bool pressed, int w = 20, int h = 20,
 }
 
 void drawButtonTest() {
-    drawRect(33, 1, BUTTONS[UP].isPressed());
-    drawRect(12, 22, BUTTONS[LEFT].isPressed());
-    drawRect(54, 22, BUTTONS[RIGHT].isPressed());
-    drawRect(33, 43, BUTTONS[DOWN].isPressed());
+    drawRect(33, 1, input.pressed(Button::UP));
+    drawRect(33, 43, input.pressed(Button::DOWN));
+    drawRect(12, 22, input.pressed(Button::LEFT));
+    drawRect(54, 22, input.pressed(Button::RIGHT));
 
-    drawRect(96, 1, BUTTONS[A].isPressed());
-    drawRect(96, 22, BUTTONS[B].isPressed());
-    drawRect(96, 43, BUTTONS[C].isPressed());
+    drawRect(96, 1, input.pressed(Button::A));
+    drawRect(96, 22, input.pressed(Button::B));
+    drawRect(96, 43, input.pressed(Button::C));
 }
 
 constexpr float SQUARE_SIZE = 20.0f;
@@ -71,10 +74,10 @@ bool moveAndDrawSquare(uint8_t speed = 30) {
     float my = 0.0f;
 
     // left + right or up + down cancel each other
-    if (BUTTONS[UP].isPressed()) my -= 1.0f;
-    if (BUTTONS[DOWN].isPressed()) my += 1.0f;
-    if (BUTTONS[LEFT].isPressed()) mx -= 1.0f;
-    if (BUTTONS[RIGHT].isPressed()) mx += 1.0f;
+    if (input.pressed(Button::UP)) my -= 1.0f;
+    if (input.pressed(Button::DOWN)) my += 1.0f;
+    if (input.pressed(Button::LEFT)) mx -= 1.0f;
+    if (input.pressed(Button::RIGHT)) mx += 1.0f;
 
     // normalize diagonal
     if (mx != 0.0f && my != 0.0f) {
@@ -114,6 +117,7 @@ bool moveAndDrawSquare(uint8_t speed = 30) {
 }
 
 void setup() {
+    input.begin();
     Serial.begin(115200);
     Wire.begin(SDA_PIN, SCL_PIN);
     Wire.setClock(1000000);  // 1 million Hz because why not
@@ -135,6 +139,7 @@ void setup() {
 }
 
 void loop() {
+    input.update();
     for (uint8_t i = 0; i < BTN_COUNT; i++) {
         BUTTONS[i].update();
     }
