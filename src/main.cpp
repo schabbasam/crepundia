@@ -47,7 +47,7 @@ float wrap(float value, float max) {
     return value;
 }
 
-void moveAndDrawSquare(uint8_t speed = 1, uint8_t size = 20) {
+bool moveAndDrawSquare(uint8_t speed = 30) {
     uint32_t now = millis();
 
     // handling the startup differently
@@ -60,7 +60,7 @@ void moveAndDrawSquare(uint8_t speed = 1, uint8_t size = 20) {
     } else {
         delta = now - last_move_ms;
         // frame time limiter
-        if (delta < FRAME_MS) return;
+        if (delta < FRAME_MS) return false;
         last_move_ms = now;
     }
     // clamp the delta to 100ms so the square doesn't jump around
@@ -96,6 +96,7 @@ void moveAndDrawSquare(uint8_t speed = 1, uint8_t size = 20) {
     // the values are only rounded to ints here
     display.fillRect((int)square_x, (int)square_y, (int)SQUARE_SIZE,
                      (int)SQUARE_SIZE, SSD1306_WHITE);
+    return true;
 }
 
 void setup() {
@@ -124,6 +125,8 @@ void loop() {
     }
 
     display.clearDisplay();
-    moveAndDrawSquare();
-    display.display();
+    // only display if square was moved
+    if (moveAndDrawSquare(60)) {
+        display.display();
+    }
 }
