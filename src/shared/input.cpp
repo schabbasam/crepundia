@@ -1,6 +1,6 @@
 #include "input.h"
 
-#include "config.h"
+#include "../../include/config.h"
 
 uint8_t InputManager::index(Button button) {
     return static_cast<uint8_t>(button);
@@ -15,4 +15,17 @@ void InputManager::update() {
         states[i].justPressed = buttons[i].pressed();
         states[i].justReleased = buttons[i].released();
     }
+}
+
+// getter functions
+bool InputManager::pressed(Button button) const {
+    return states[index(button)].pressed;
+}
+
+bool InputManager::justPressed(Button button) const {
+    return states[index(button)].justPressed;
+}
+
+bool InputManager::justReleased(Button button) const {
+    return states[index(button)].justReleased;
 }
