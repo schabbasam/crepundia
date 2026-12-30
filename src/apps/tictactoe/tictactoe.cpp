@@ -3,7 +3,6 @@
 
 #include "shared/gfx.h"
 
-// the plan: 2 * 3px lines + 3 * 19px cells
 // cells have to be odd for a proper center
 static int16_t cellX(uint8_t col) { return col * 22; }
 static int16_t cellY(uint8_t row) { return row * 22; }
@@ -90,9 +89,16 @@ void TicTacToe::update(const InputManager& input, uint32_t delta_ms) {
 }
 
 void TicTacToe::draw(Adafruit_SSD1306& display) const {
-    for (uint8_t i = 0; i <= 3; i++) {
-        gfx::line(display, cellX(i), 14, cellX(i), 62, 1, 1.0f);
-        gfx::line(display, 40, cellY(i), 88, cellY(i), 1, 1.0f);
+    // grid: 2 * 3px lines + 3 * 19px cells
+    gfx::line(display, 20, 0, 20, 62, 3, grid_v);
+    gfx::line(display, 42, 0, 42, 62, 3, grid_v);
+    gfx::line(display, 0, 20, 62, 20, 3, grid_h);
+    gfx::line(display, 0, 42, 62, 42, 3, grid_h);
+
+    for (uint8_t row = 0; row < 3; row++) {
+        for (uint8_t col = 0; col < 3; col++) {
+            // draw mark somehow
+        }
     }
 }
 
@@ -120,8 +126,6 @@ void TicTacToe::reset() {
 
     status = Status::Playing;
 }
-
-static void evaluateWin(uint8_t player) {}
 
 void TicTacToe::checkWin() {
     if (moves < 5) return;
@@ -156,4 +160,16 @@ void TicTacToe::checkWin() {
 }
 
 void TicTacToe::drawMark(Adafruit_SSD1306& display, uint8_t col, uint8_t row,
-                         uint8_t mark) const {}
+                         uint8_t mark, float progress) const {
+    int16_t cx = cellX(col) + 9;
+    int16_t cy = cellY(row) + 9;
+
+    if (mark == 1) {
+        // for X, draw to diagonal lines at the same time
+        gfx::line(display, cx - 5, cy - 5, cx + 5, cy + 5, 2, progress);
+        gfx::line(display, cx + 5, cy - 5, cx - 5, cy + 5, 2, progress);
+    } else {
+        // circle for O
+        gfx::circle(display, cx, cy, 5, 2, progress);
+    }
+}

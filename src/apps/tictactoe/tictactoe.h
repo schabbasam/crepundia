@@ -54,5 +54,5 @@ class TicTacToe : public App {
     void reset();
     void checkWin();
     void drawMark(Adafruit_SSD1306& display, uint8_t col, uint8_t row,
-                  uint8_t mark) const;
+                  uint8_t mark, float progress) const;
 };
