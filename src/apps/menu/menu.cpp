@@ -66,37 +66,22 @@ static void printWrappedText(Adafruit_SSD1306& display, const char* text) {
     }
 }
 
-static void renderPage(Adafruit_SSD1306& display, char* title,
-                       char* description) {
+void Menu::draw(Adafruit_SSD1306& display) const {
     display.setTextSize(1);
     display.setTextColor(SSD1306_WHITE);
 
-    display.setCursor(centeredTextCoordinate(strlen(title)), 0);
+    const App* current = apps[selected_index];
+
+    display.setTextSize(1);
+    display.setTextColor(SSD1306_WHITE);
+
+    display.setCursor(centeredTextCoordinate(strlen(current->title())), 0);
     display.print("< ");
-    display.print(title);
+    display.print(current->title());
     display.print(" >");
 
     display.drawLine(0, 9, 127, 13, SSD1306_WHITE);
 
     display.setCursor(0, 11);
-    printWrappedText(display, description);
-}
-
-void Menu::draw(Adafruit_SSD1306& display) const {
-    const char* names[] = {
-        "button test",
-        "move square",
-    };
-
-    display.setTextSize(1);
-    display.setTextColor(SSD1306_WHITE);
-
-    switch (selected_index) {
-        case 0:
-            display.setCursor(10, 2);
-            display.println("CREPUNDIA");
-
-            // a line below title
-            display.drawLine(0, 11, 127, 11, SSD1306_WHITE);
-    }
+    printWrappedText(display, current->description());
 }
