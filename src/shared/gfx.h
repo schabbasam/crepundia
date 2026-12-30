@@ -11,7 +11,8 @@ namespace gfx {
 void line(Adafruit_SSD1306& display, float x0, float y0, float x1, float y1,
           uint8_t thickness, float progress);
 
-void circle(Adafruit_SSD1306& display, uint8_t cx, uint8_t cy, uint8_t radius,
+// int16_t instead of uint8_t because values might not be on screen
+void circle(Adafruit_SSD1306& display, int16_t cx, int16_t cy, int16_t radius,
             uint8_t thickness, float progress);
 
 // draw a dashed rectangle around a box
