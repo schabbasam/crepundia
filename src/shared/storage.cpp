@@ -22,6 +22,6 @@ void saveHighScore(const char* game, uint32_t score) {
     Preferences prefs;
     prefs.begin(NVS_NAMESPACE, false);  // not read only this time
 
-    prefs.getUInt(game, score);
+    prefs.putUInt(game, score);
     prefs.end();
 }

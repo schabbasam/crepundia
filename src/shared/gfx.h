@@ -17,7 +17,7 @@ void circle(Adafruit_SSD1306& display, int16_t cx, int16_t cy, int16_t radius,
 
 // draw a dashed rectangle around a box
 // offset moves the dashes around the border
-void focusRing(Adafruit_SSD1306& display, uint8_t x, uint8_t y, uint8_t width,
-               uint8_t height, uint8_t offset);
+void focusRing(Adafruit_SSD1306& display, int16_t x, int16_t y, int16_t width,
+               int16_t height, uint16_t offset);
 
 }  // namespace gfx

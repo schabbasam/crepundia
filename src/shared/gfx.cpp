@@ -1,6 +1,8 @@
 
 #include "gfx.h"
 
+#include <math.h>
+
 namespace gfx {
 
 void line(Adafruit_SSD1306& display, float x0, float y0, float x1, float y1,
@@ -34,8 +36,8 @@ void line(Adafruit_SSD1306& display, float x0, float y0, float x1, float y1,
 
         display.drawLine((int16_t)roundf(x0 + px * offset),
                          (int16_t)roundf(y0 + py * offset),
-                         (int16_t)roundf(x1 + ex * offset),
-                         (int16_t)roundf(y1 + ey * offset), SSD1306_WHITE);
+                         (int16_t)roundf(ex + px * offset),
+                         (int16_t)roundf(ey + py * offset), SSD1306_WHITE);
     }
 }
 
@@ -69,7 +71,7 @@ void circle(Adafruit_SSD1306& display, int16_t cx, int16_t cy, int16_t radius,
 
 // helper function to draw one pixel for the focus ring at a time
 static void borderPixel(Adafruit_SSD1306& display, int16_t x, int16_t y,
-                        uint8_t index, uint16_t offset) {
+                        uint16_t index, uint16_t offset) {
     // out of 4 pixel, 2 are turned on
     constexpr uint8_t PERIOD = 4;
     constexpr uint8_t ON = 2;
