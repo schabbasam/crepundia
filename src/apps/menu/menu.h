@@ -5,7 +5,7 @@
 class Menu : public App {
    public:
     // constructor with all apps
-    Menu(AppManager& manager, App& button_test, App& move_square);
+    Menu(AppManager& manager, App& home, App& button_test, App& move_square);
 
     void update(const InputManager& input, uint32_t delta_ms) override;
     void draw(Adafruit_SSD1306& display) const override;
@@ -13,7 +13,7 @@ class Menu : public App {
    private:
     AppManager& manager;
 
-    static constexpr uint8_t APP_COUNT = 2;
+    static constexpr uint8_t APP_COUNT = 3;
 
     // pointers to all available apps
     App* apps[APP_COUNT];
