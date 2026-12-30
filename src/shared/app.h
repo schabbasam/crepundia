@@ -12,6 +12,10 @@ class App {
     // this is the destructor
     virtual ~App() = default;
 
+    // title and description getters for menu
+    virtual const char* title() const = 0;
+    virtual const char* description() const = 0;
+
     // called every frame to handle logic and input
     virtual void update(const InputManager& input, uint32_t delta_ms) = 0;
 

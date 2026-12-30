@@ -10,6 +10,11 @@ class MoveSquare : public App {
     // used to center the square
     void enter() override;
 
+    const char* title() const override { return "move square"; }
+    const char* description() const override {
+        return "move a little square around. also warps through edges.";
+    }
+
    private:
     static constexpr float SQUARE_SIZE = 20.0f;
     static constexpr float SPEED = 60.0f;

@@ -69,8 +69,9 @@ static void printWrappedText(Adafruit_SSD1306& display, const char* text) {
 static void renderPage(Adafruit_SSD1306& display, char* title,
                        char* description) {
     display.setTextSize(1);
-    display.setCursor(centeredTextCoordinate(strlen(title)), 0);
+    display.setTextColor(SSD1306_WHITE);
 
+    display.setCursor(centeredTextCoordinate(strlen(title)), 0);
     display.print("< ");
     display.print(title);
     display.print(" >");
@@ -78,7 +79,7 @@ static void renderPage(Adafruit_SSD1306& display, char* title,
     display.drawLine(0, 9, 127, 13, SSD1306_WHITE);
 
     display.setCursor(0, 11);
-    display.println(description);
+    printWrappedText(display, description);
 }
 
 void Menu::draw(Adafruit_SSD1306& display) const {
