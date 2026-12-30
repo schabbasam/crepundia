@@ -10,6 +10,11 @@ class Menu : public App {
     void update(const InputManager& input, uint32_t delta_ms) override;
     void draw(Adafruit_SSD1306& display) const override;
 
+    // because these two functions are pure virtual,
+    // we have to implement them even if they are unnecessary
+    const char* title() const override { return "menu"; }
+    const char* description() const override { return ""; }
+
    private:
     AppManager& manager;
 
