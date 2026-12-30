@@ -36,6 +36,7 @@ class TicTacToe : public App {
 
     Status status = Status::Playing;
 
+    uint8_t currentPlayer() const { return (moves % 2 == 0) ? 1 : 2; }
     void reset();
     void checkWin();
     void drawMark(Adafruit_SSD1306& display, uint8_t col, uint8_t row,
