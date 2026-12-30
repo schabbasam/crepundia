@@ -13,8 +13,10 @@ class Menu : public App {
    private:
     AppManager& manager;
 
+    static constexpr uint8_t APP_COUNT = 2;
+
     // pointers to all available apps
-    App* apps[2];
+    App* apps[APP_COUNT];
 
     uint8_t selected_index = 0;
 };
