@@ -39,7 +39,8 @@ void setup() {
         for (;;);
     }
 
-    // menu is the first screen after boot
+    // menu is the first screen after boot and the back target
+    manager.setMenu(&menu);
     manager.switchTo(&menu);
 }
 
