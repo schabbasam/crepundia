@@ -84,24 +84,29 @@ void focusRing(Adafruit_SSD1306& display, int16_t x, int16_t y, int16_t width,
                int16_t height, uint16_t offset) {
     if (width < 2 || height < 2) return;
 
+    // starts at 0, but adds up across all 4 loops
     uint16_t index = 0;
 
     // the dashed border should rotate clock wise
 
     // top edge left to right
     for (int16_t i = 0; i < width; i++) {
+        borderPixel(display, x + i, y, index++, offset);
     }
 
     // right edge top to bottom
     for (int16_t i = 1; i < height; i++) {
+        borderPixel(display, x + width - 1, y + i, index++, offset);
     }
 
     // bottom edge right to left
     for (int16_t i = width - 2; i >= 0; i--) {
+        borderPixel(display, x + i, y + height - 1, index++, offset);
     }
 
     // left edge bottom to top
     for (int16_t i = height - 2; i > 0; i--) {
+        borderPixel(display, x, y + i, index++, offset);
     }
 }
 
