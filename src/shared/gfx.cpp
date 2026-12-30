@@ -55,13 +55,54 @@ void circle(Adafruit_SSD1306& display, int16_t cx, int16_t cy, int16_t radius,
         const int16_t r = radius - k;
         if (r <= 0) break;
 
+        // build the arc length
         for (float a = 0.0f; a <= end_angle; a += step) {
             // vertical and horizontal offsets calculated
             const int16_t x = cx + (int16_t)roundf(cosf(a) * r);
             const int16_t y = cy + (int16_t)roundf(sinf(a) * r);
 
+            // unfortunately, i have to draw everything pixel by pixel
             display.drawPixel(x, y, SSD1306_WHITE);
         }
     }
 }
+
+// helper function to draw one pixel for the focus ring at a time
+static void borderPixel(Adafruit_SSD1306& display, int16_t x, int16_t y,
+                        uint8_t index, uint16_t offset) {
+    // out of 4 pixel, 2 are turned on
+    constexpr uint8_t PERIOD = 4;
+    constexpr uint8_t ON = 2;
+
+    // (index + offset) = pixel's position
+    if ((index + offset) % PERIOD < ON) {
+        display.drawPixel(x, y, SSD1306_WHITE);
+    }
+}
+
+void focusRing(Adafruit_SSD1306& display, int16_t x, int16_t y, int16_t width,
+               int16_t height, uint16_t offset) {
+    if (width < 2 || height < 2) return;
+
+    uint16_t index = 0;
+
+    // the dashed border should rotate clock wise
+
+    // top edge left to right
+    for (int16_t i = 0; i < width; i++) {
+    }
+
+    // right edge top to bottom
+    for (int16_t i = 1; i < height; i++) {
+    }
+
+    // bottom edge right to left
+    for (int16_t i = width - 2; i >= 0; i--) {
+    }
+
+    // left edge bottom to top
+    for (int16_t i = height - 2; i > 0; i--) {
+    }
+}
+
 }  // namespace gfx
