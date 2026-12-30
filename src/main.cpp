@@ -1,4 +1,3 @@
-
 #include <Adafruit_GFX.h>
 #include <Adafruit_SSD1306.h>
 #include <Arduino.h>
@@ -7,6 +6,7 @@
 #include "apps/home/home.h"
 #include "apps/menu/menu.h"
 #include "apps/tests/buttontest/buttontest.h"
+#include "apps/tests/demo/demo.h"
 #include "apps/tests/movesquare/movesquare.h"
 #include "config.h"
 #include "shared/appmanager.h"
@@ -21,8 +21,9 @@ AppManager manager;
 Home home;
 ButtonTest button_test;
 MoveSquare move_square;
+Demo demo;
 
-Menu menu(manager, home, button_test, move_square);
+Menu menu(manager, home, button_test, move_square, demo);
 
 uint32_t last_ms = 0;
 

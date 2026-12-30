@@ -4,8 +4,9 @@
 #include "config.h"
 
 // initializer list: all apps in the array and the manager get initialized
-Menu::Menu(AppManager& manager, App& home, App& button_test, App& move_square)
-    : manager(manager), apps{&home, &button_test, &move_square} {}
+Menu::Menu(AppManager& manager, App& home, App& button_test, App& move_square,
+           App& demo)
+    : manager(manager), apps{&home, &button_test, &move_square, &demo} {}
 
 void Menu::update(const InputManager& input, uint32_t delta_ms) {
     if (input.justPressed(Button::RIGHT)) {
