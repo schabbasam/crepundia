@@ -95,10 +95,25 @@ void TicTacToe::draw(Adafruit_SSD1306& display) const {
     gfx::line(display, 0, 20, 62, 20, 3, grid_h);
     gfx::line(display, 0, 42, 62, 42, 3, grid_h);
 
+    // marks
     for (uint8_t row = 0; row < 3; row++) {
         for (uint8_t col = 0; col < 3; col++) {
-            // draw mark somehow
+            if (board[row][col] != 0) {
+                drawMark(display, col, row, board[row][col],
+                         mark_progress[row][col]);
+            }
         }
+    }
+
+    // cursor ring only if game is running and grid has finished animated
+    if (status == Status::Playing && grid_h >= 1.0f) {
+        gfx::focusRing(display, cellX(cursor_x), cellY(cursor_y), 19, 19,
+                       static_cast<uint16_t>(0 - ring_ms / 50));
+    }
+
+    // win line
+    if (status == Status::XWins || status == Status::OWins) {
+        gfx::line(display, win_x0, win_y0, win_x1, win_y1, 2, win_progress);
     }
 }
 
