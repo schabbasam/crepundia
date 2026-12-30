@@ -23,21 +23,18 @@ void Menu::update(const InputManager& input, uint32_t delta_ms) {
     }
 }
 
-// returns cursor coordinate needed to center text
-static uint8_t centeredTextCoordinate(uint8_t text_length, uint8_t scale = 1) {
-    // space reserved for the arrows left and right
-    const uint16_t side_space = 4 * 6 * scale;
-    const uint16_t text_width = text_length * 6 * scale;
-    if (text_width >= (WIDTH - 24 * scale)) {
-        return side_space / 2;
-    }
-    return side_space / 2 + (WIDTH - side_space - text_width) / 2;
-}
+// since constexpr don't use any additional resources, I don't need to thrifty
+constexpr uint8_t SYMBOL_HEIGHT = 7;
+constexpr uint8_t LINE_GAP = 2;
+constexpr uint8_t LINE_HEIGHT = SYMBOL_HEIGHT + LINE_GAP;
 
-static void printWrappedText(Adafruit_SSD1306& display, const char* text) {
+static void printWrappedText(Adafruit_SSD1306& display, const char* text,
+                             int16_t y) {
     constexpr uint8_t MAX_CHARS = WIDTH / 6;
 
     while (*text != '\0') {
+        display.setCursor(0, y);
+
         const size_t remaining = strlen(text);
 
         // if whole remaining text fits in one line
@@ -56,14 +53,13 @@ static void printWrappedText(Adafruit_SSD1306& display, const char* text) {
         if (last_space > 0) {
             // draw up to the space
             display.write(reinterpret_cast<const uint8_t*>(text), last_space);
-            display.println();
             text += last_space + 1;
         } else {
             // no break point -> hard split at MAX_CHARS
             display.write(reinterpret_cast<const uint8_t*>(text), MAX_CHARS);
-            display.println();
             text += MAX_CHARS;
         }
+        y += LINE_HEIGHT;
     }
 }
 
@@ -72,18 +68,21 @@ void Menu::draw(Adafruit_SSD1306& display) const {
     display.setTextColor(SSD1306_WHITE);
 
     const App* current = apps[selected_index];
+    const char* title = current->title();
 
-    display.setTextSize(1);
-    display.setTextColor(SSD1306_WHITE);
+    // arrows pinned to the left and right screen edges
+    display.setCursor(0, 0);
+    display.print("<");
+    display.setCursor(WIDTH - 6, 0);  // symbol is 5px wide
+    display.print(">");
 
-    display.setCursor(centeredTextCoordinate(strlen(current->title())), 0);
-    display.print("< ");
-    display.print(current->title());
-    display.print(" >");
+    // title centered on the screen
+    const uint8_t title_width = strlen(title) * 6;
+    display.setCursor((WIDTH - title_width) / 2, 0);
+    display.print(title);
 
     // line below the title
     display.drawLine(0, 9, 127, 9, SSD1306_WHITE);
 
-    display.setCursor(0, 11);
-    printWrappedText(display, current->description());
+    printWrappedText(display, current->description(), 18);
 }
