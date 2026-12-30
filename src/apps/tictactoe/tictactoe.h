@@ -5,6 +5,7 @@
 
 class TicTacToe : public App {
    public:
+    void enter() override;
     void update(const InputManager& input, uint32_t delta_ms) override;
     void draw(Adafruit_SSD1306& display) const override;
 
@@ -12,4 +13,27 @@ class TicTacToe : public App {
     const char* description() const override {
         return "simple tictactoe game for two players";
     }
+
+   private:
+    // 0 = empty, 1 = X, 2 = O
+    uint8_t board[3][3] = {};
+
+    // 0..2 (row and column)
+    uint8_t cursor_x = 1;
+    uint8_t curosr_y = 1;
+
+    // number of marks on the board
+    uint8_t moves = 0;
+    uint32_t ring_ms = 0;
+
+    // endpoints of the win line in pixels
+    int16_t win_x0 = 0;
+    int16_t win_y0 = 0;
+    int16_t win_x1 = 0;
+    int16_t win_y1 = 0;
+
+    void reset();
+    void checkWin(uint8_t col, uint8_t row);
+    void drawMark(Adafruit_SSD1306& display, uint8_t col, uint8_t row,
+                  uint8_t mark) const;
 };
