@@ -33,6 +33,25 @@ void TicTacToe::update(const InputManager& input, uint32_t delta_ms) {
         grid_h += delta_ms / 250.0f;
         if (grid_h > 1.0f) grid_h = 1.0f;
     }
+
+    // every animation mark gets updated
+    for (uint8_t row = 0; row < 3; row++) {
+        for (uint8_t col = 0; col < 3; col++) {
+            if (board[row][col] != 0 && mark_progress[row][col] < 1.0f) {
+                mark_progress[row][col] += delta_ms / 150.0f;
+                if (mark_progress[row][col] > 1.0f) {
+                    mark_progress[row][col] = 1.0f;
+                }
+            }
+        }
+    }
+
+    // win line animation
+    if ((status == Status::XWins || status == Status::OWins) &&
+        win_progress < 1.0f) {
+        win_progress += delta_ms / 300.0f;
+        if (win_progress > 1.0f) win_progress = 1.0f;
+    }
 }
 
 void TicTacToe::draw(Adafruit_SSD1306& display) const {
