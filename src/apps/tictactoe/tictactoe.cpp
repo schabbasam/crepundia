@@ -3,12 +3,37 @@
 
 #include "shared/gfx.h"
 
-static int16_t cellX(uint8_t col) { return 40 + col * 16; }
-static int16_t cellY(uint8_t row) { return 14 + row * 16; }
+// the plan: 2 * 3px lines + 3 * 19px cells
+// cells have to be odd for a proper center
+static int16_t cellX(uint8_t col) { return col * 22; }
+static int16_t cellY(uint8_t row) { return row * 22; }
 
-void TicTacToe::enter() { reset(); }
+// all winning 8 combinations
+static const uint8_t LINES[8][3] = {
+    {0, 1, 2}, {3, 4, 5}, {6, 7, 8},  // rows
+    {0, 3, 6}, {1, 4, 7}, {2, 5, 8},  // columns
+    {0, 4, 8}, {2, 4, 6}              // diagonals
+};
 
-void TicTacToe::update(const InputManager& input, uint32_t delta_ms) {}
+void TicTacToe::enter() {
+    wins_x = 0;
+    wins_o = 0;
+    reset();
+}
+
+void TicTacToe::update(const InputManager& input, uint32_t delta_ms) {
+    ring_ms += delta_ms;
+
+    // first animate the vertical lines, then the horizontal ones
+    if (grid_v < 1.0f) {
+        grid_v += delta_ms / 250.0f;
+        if (grid_v > 1.0f) grid_v = 1.0f;
+    } else if (grid_h < 1.0f) {
+        // the actual animation is the same
+        grid_h += delta_ms / 250.0f;
+        if (grid_h > 1.0f) grid_h = 1.0f;
+    }
+}
 
 void TicTacToe::draw(Adafruit_SSD1306& display) const {
     for (uint8_t i = 0; i <= 3; i++) {
@@ -30,6 +55,9 @@ void TicTacToe::reset() {
 
     moves = 0;
     ring_ms = 0;
+
+    // esp_random returns any uint32
+    starter = (esp_random() % 2) + 1;
 
     win_x0 = 0;
     win_y0 = 0;

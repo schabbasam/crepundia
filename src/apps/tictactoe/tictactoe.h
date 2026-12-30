@@ -28,10 +28,11 @@ class TicTacToe : public App {
     uint8_t moves = 0;
     uint32_t ring_ms = 0;
 
+    // randomized starter
     uint8_t starter = 1;
 
     uint8_t wins_x = 0;
-    uint8_t wins_y = 0;
+    uint8_t wins_o = 0;
 
     // endpoints of the win line in pixels
     int16_t win_x0 = 0;
