@@ -52,6 +52,41 @@ void TicTacToe::update(const InputManager& input, uint32_t delta_ms) {
         win_progress += delta_ms / 300.0f;
         if (win_progress > 1.0f) win_progress = 1.0f;
     }
+
+    // ignore input part if animation is still playing
+    if (grid_h < 1.0f) return;
+
+    // B starts new round
+    if (input.justPressed(Button::B)) {
+        reset();
+        return;
+    }
+
+    if (status != Status::Playing) return;
+
+    // move the selection, and always stay 0 < cursor < 3
+    if (input.justPressed(Button::UP) && cursor_y > 0) cursor_y--;
+    if (input.justPressed(Button::DOWN) && cursor_y < 2) cursor_y++;
+    if (input.justPressed(Button::LEFT) && cursor_x > 0) cursor_x--;
+    if (input.justPressed(Button::RIGHT) && cursor_x < 2) cursor_x++;
+
+    // place the mark
+    if ((input.justPressed(Button::A) || input.justPressed(Button::C)) &&
+        board[cursor_y][cursor_x] == 0) {
+        board[cursor_y][cursor_x] = currentPlayer();
+        mark_progress[cursor_y][cursor_x] = 0.0f;
+        moves++;
+
+        checkWin();
+
+        if (status == Status::XWins) {
+            wins_x++;
+        } else if (status == Status::OWins) {
+            wins_o++;
+        } else if (moves == 9) {
+            status = Status::Draw;
+        }
+    }
 }
 
 void TicTacToe::draw(Adafruit_SSD1306& display) const {
