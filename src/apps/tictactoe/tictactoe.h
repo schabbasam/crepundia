@@ -28,6 +28,11 @@ class TicTacToe : public App {
     uint8_t moves = 0;
     uint32_t ring_ms = 0;
 
+    uint8_t starter = 1;
+
+    uint8_t wins_x = 0;
+    uint8_t wins_y = 0;
+
     // endpoints of the win line in pixels
     int16_t win_x0 = 0;
     int16_t win_y0 = 0;
@@ -36,7 +41,15 @@ class TicTacToe : public App {
 
     Status status = Status::Playing;
 
-    uint8_t currentPlayer() const { return (moves % 2 == 0) ? 1 : 2; }
+    // animation progress
+    float grid_v = 0.0f;             // horizontal lines
+    float grid_h = 0.0f;             // vertical lines
+    float mark_progress[3][3] = {};  // one per call
+    float win_progress = 0.0f;       // win line
+
+    uint8_t currentPlayer() const {
+        return (moves % 2 == 0) ? starter : static_cast<uint8_t>(3 - starter);
+    }
     void reset();
     void checkWin();
     void drawMark(Adafruit_SSD1306& display, uint8_t col, uint8_t row,
