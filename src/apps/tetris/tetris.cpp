@@ -24,7 +24,8 @@ void Tetris::resetGame() {
     }
 
     // pick the first next piece
-    uint8_t next = esp_random() % 7;
+    next_type = esp_random() % 7;
+    // TODO select a random next_piece here?
     spawnPiece();
 }
 
@@ -41,4 +42,27 @@ void Tetris::update(const InputManager& input, uint32_t delta_ms) {}
 
 void Tetris::draw(Adafruit_SSD1306& display) const {}
 
-void Tetris::spawnPiece() {}
+void Tetris::spawnPiece() {
+    for (uint8_t r = 0; r < 4; r++) {
+        for (uint8_t c = 0; c < 4; c++) {
+            piece[r][c] = next_piece[r][c];
+        }
+    }
+    piece_type = next_type;
+
+    rotation = 0;
+    piece_x = 4;
+    piece_y = 0;
+
+    next_type = esp_random() % 7;
+
+    for (uint8_t r = 0; r < 4; r++) {
+        for (uint8_t c = 0; c < 4; c++) {
+            next_piece[r][c] = PIECES[next_type][0][r][c];
+        }
+    }
+
+    if (!canPlace(piece_x, piece_y, piece)) {
+        status = Status::GameOver;
+    }
+}
