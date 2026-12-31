@@ -66,3 +66,22 @@ void Tetris::spawnPiece() {
         status = Status::GameOver;
     }
 }
+
+bool Tetris::canPlace(int8_t x, int8_t y, const uint8_t shape[4][4]) const {
+    for (uint8_t row = 0; row < 4; row++) {
+        for (uint8_t col = 0; col < 4; col++) {
+            // ignore and skip empty cells
+            if (shape[row][col] == 0) continue;
+
+            int8_t board_x = x + col;
+            int8_t board_y = y + row;
+
+            // reject if out of bounds
+            if (board_x < 0 || board_x >= BOARD_COLS) return false;
+            if (board_y < 0 || board_y >= BOARD_ROWS) return false;
+            // reject if space is already occupied
+            if (board[board_y][board_x] != 0) return false;
+        }
+    }
+    return true;
+}
