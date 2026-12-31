@@ -127,6 +127,18 @@ void Tetris::hardDrop() {
     lock();
 }
 
+void Tetris::lock() {
+    // loop over every block in the matrix
+    for (uint8_t row = 0; row < 4; row++) {
+        for (uint8_t col = 0; col < 4; col++) {
+            // skip the non-occupied ones
+            // it matters because otherwise it would overwrite stuff
+            if (piece[row][col] == 0) continue;
+            board[piece_y + row][piece_x + col] = piece[row][col];
+        }
+    }
+}
+
 void Tetris::draw(Adafruit_SSD1306& display) const {}
 
 void Tetris::spawnPiece() {
