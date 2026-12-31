@@ -3,4 +3,4 @@
 
 #include <Arduino.h>
 
-extern const uint8_t PIECES[7][4][4][4];
+extern const uint8_t (*PIECES[7])[4][4];
