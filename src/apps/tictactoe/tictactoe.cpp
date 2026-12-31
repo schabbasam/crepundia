@@ -169,33 +169,29 @@ void TicTacToe::reset() {
 void TicTacToe::checkWin() {
     if (moves < 5) return;
 
-    // check all rows
-    for (uint8_t r = 0; r < 3; r++) {
-        if (board[r][0] != 0 && board[r][1] == board[r][0] &&
-            board[r][2] == board[r][0]) {
-            if (board[r][0] == 1) {
-                status = Status::XWins;
-            } else {
-                status = Status::OWins;
-            }
+    for (uint8_t i = 0; i < 8; i++) {
+        // the three fields for each of the 8 combis
+        uint8_t a = LINES[i][0];
+        uint8_t b = LINES[i][1];
+        uint8_t c = LINES[i][2];
+
+        // this devision is a trick to convert the 0..8 fields
+        // into a 2x2 matrix again
+        uint8_t mark = board[a / 3][a % 3];
+
+        if (mark != 0 && board[b / 3][b % 3] == mark &&
+            board[c / 3][c % 3] == mark) {
+            status = (mark == 1) ? Status::XWins : Status::OWins;
+
+            // set the win lines
+            // +9 because it is the center
+            win_x0 = cellX(a % 3) + 9;
+            win_y0 = cellY(a / 3) + 9;
+            win_x1 = cellX(a % 3) + 9;
+            win_y1 = cellY(a / 3) + 9;
             return;
         }
     }
-
-    // check all columns
-    for (uint8_t c = 0; c < 3; c++) {
-        if (board[0][c] != 0 && board[1][c] == board[0][c] &&
-            board[2][c] == board[0][c]) {
-            if (board[0][c] == 1) {
-                status = Status::XWins;
-            } else {
-                status = Status::OWins;
-            }
-            return;
-        }
-    }
-
-    // check both diagonals
 }
 
 void TicTacToe::drawMark(Adafruit_SSD1306& display, uint8_t col, uint8_t row,
