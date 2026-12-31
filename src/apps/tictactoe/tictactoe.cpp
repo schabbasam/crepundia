@@ -120,25 +120,37 @@ void TicTacToe::draw(Adafruit_SSD1306& display) const {
     display.setTextSize(1);
     display.setTextColor(SSD1306_WHITE);
 
-    display.setCursor(68, 14);
-    if (status == Status::Playing) {
-        display.print(currentPlayer() == 1 ? "X" : "O");
-    } else if (status == Status::XWins) {
-        display.print("X wins!");
-    } else if (status == Status::OWins) {
-        display.print("O wins!");
-    } else {
-        display.print("draw");
-    }
+    // wins at the top and bottom edges
+    display.setCursor(84, 0);
+    display.print("O: ");
+    display.print(wins_o);
 
-    // win counts
-    display.setCursor(68, 28);
-    display.print("X wins: ");
+    display.setCursor(84, 56);
+    display.print("X: ");
     display.print(wins_x);
 
-    display.setCursor(68, 42);
-    display.print("O wins: ");
-    display.print(wins_o);
+    // determine current mark for turn or win
+    uint8_t turn_mark = 0;
+    if (status == Status::Playing) {
+        turn_mark = currentPlayer();
+    } else if (status == Status::XWins) {
+        turn_mark = 1;
+    } else if (status == Status::OWins) {
+        turn_mark = 2;
+    }
+
+    if (turn_mark == 1) {
+        // big X
+        gfx::line(display, 88, 24, 104, 40, 2, 1.0f);
+        gfx::line(display, 104, 24, 88, 40, 2, 1.0f);
+    } else if (turn_mark == 2) {
+        // big O
+        gfx::circle(display, 96, 32, 8, 2, 1.0f);
+    } else {
+        // draw
+        display.setCursor(84, 28);
+        display.print("draw");
+    }
 }
 
 void TicTacToe::reset() {
