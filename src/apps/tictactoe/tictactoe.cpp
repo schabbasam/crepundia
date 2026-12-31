@@ -146,6 +146,7 @@ void TicTacToe::reset() {
     for (uint8_t row = 0; row < 3; row++) {
         for (uint8_t col = 0; col < 3; col++) {
             board[row][col] = 0;
+            mark_progress[row][col] = 0.0f;
         }
     }
 
@@ -157,6 +158,11 @@ void TicTacToe::reset() {
 
     // esp_random returns any uint32
     starter = (esp_random() % 2) + 1;
+
+    // reset animations
+    grid_v = 0.0f;
+    grid_h = 0.0f;
+    win_progress = 0.0f;
 
     win_x0 = 0;
     win_y0 = 0;
