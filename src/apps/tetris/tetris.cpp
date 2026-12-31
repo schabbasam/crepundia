@@ -39,7 +39,41 @@ void Tetris::exit() {
 }
 
 void Tetris::update(const InputManager& input, uint32_t delta_ms) {
-    // move left/right
+    if (status == Status::GameOver) {
+        // restart with B
+        if (input.justPressed(Button::B)) {
+            resetGame();
+        }
+        // skip the rest
+        return;
+    }
+
+    // toggle paused/playing
+    if (input.justPressed(Button::B)) {
+        status = (status == Status::Playing) ? Status::Paused : Status::Playing;
+        return;
+    }
+
+    // stop right here if paused
+    if (status == Status::Paused) return;
+
+    // score rises by one each second
+    score_ms += delta_ms;
+    while (score_ms >= 1000) {
+        score_ms -= 1000;
+        score += 1;
+
+        if (score > high_score) {
+            high_score = score;
+            new_best = true;
+        }
+
+        // every 30s the level rises (basically just gets faster)
+        level = 1 + score / 30;
+        if (level > 99) level = 99;  // capped at 99
+    }
+
+    // actual game controls
     if (input.justPressed(Button::RIGHT) &&
         canPlace(piece_x + 1, piece_y, piece)) {
         piece_x += 1;
@@ -48,8 +82,32 @@ void Tetris::update(const InputManager& input, uint32_t delta_ms) {
         canPlace(piece_x - 1, piece_y, piece)) {
         piece_x -= 1;
     }
+    // rotate already has the 'error' handling
+    if (input.justPressed(Button::UP)) rotate();
+    if (input.justPressed(Button::A)) {
+        hardDrop();
+        return;
+    }
 
-    // TODO down button drops quicker
+    // if user holds the DOWN, increase drop speed
+    if (input.pressed(Button::DOWN)) {
+        move_ms += delta_ms;
+        // move it down at 20Hz
+        if (move_ms >= 50) {
+            move_ms = 0;
+            stepDown();
+        }
+    }
+    // only use normal gravity if not accelerated
+    else {
+        move_ms = 0;
+        drop_ms += delta_ms;
+        // dropInterval gives interval depending on level
+        if (drop_ms >= dropInterval()) {
+            drop_ms = 0;
+            stepDown();
+        }
+    }
 }
 
 void Tetris::draw(Adafruit_SSD1306& display) const {}
