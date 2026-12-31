@@ -4,8 +4,8 @@
 #include "shared/gfx.h"
 
 // cells have to be odd for a proper center
-static int16_t cellX(uint8_t col) { return col * 22; }
-static int16_t cellY(uint8_t row) { return row * 22; }
+static int16_t cellX(uint8_t col) { return col * 21; }
+static int16_t cellY(uint8_t row) { return row * 21; }
 
 // all winning 8 combinations
 static const uint8_t LINES[8][3] = {
@@ -89,11 +89,11 @@ void TicTacToe::update(const InputManager& input, uint32_t delta_ms) {
 }
 
 void TicTacToe::draw(Adafruit_SSD1306& display) const {
-    // grid: 2 * 3px lines + 3 * 19px cells
-    gfx::line(display, 20, 0, 20, 62, 3, grid_v);
-    gfx::line(display, 42, 0, 42, 62, 3, grid_v);
-    gfx::line(display, 0, 20, 62, 20, 3, grid_h);
-    gfx::line(display, 0, 42, 62, 42, 3, grid_h);
+    // grid: 2 * 2px lines + 3 * 19px cells
+    gfx::line(display, 19, 0, 19, 60, 2, grid_v);
+    gfx::line(display, 40, 0, 40, 60, 2, grid_v);
+    gfx::line(display, 0, 20, 60, 20, 2, grid_h);
+    gfx::line(display, 0, 41, 60, 41, 2, grid_h);
 
     // marks
     for (uint8_t row = 0; row < 3; row++) {
