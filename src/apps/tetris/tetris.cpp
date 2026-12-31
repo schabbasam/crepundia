@@ -38,7 +38,21 @@ void Tetris::exit() {
     if (new_best) saveHighScore("tetris", high_score);
 }
 
-void Tetris::update(const InputManager& input, uint32_t delta_ms) {}
+void Tetris::update(const InputManager& input, uint32_t delta_ms) {
+    // move left/right
+    if (input.justPressed(Button::RIGHT) &&
+        canPlace(piece_x + 1, piece_y, piece)) {
+        piece_x += 1;
+    }
+    if (input.justPressed(Button::LEFT) &&
+        canPlace(piece_x - 1, piece_y, piece)) {
+        piece_x -= 1;
+    }
+
+    // TODO down button drops quicker
+
+    uint8_t candidate = (rotation + 1) % 4;
+}
 
 void Tetris::draw(Adafruit_SSD1306& display) const {}
 
