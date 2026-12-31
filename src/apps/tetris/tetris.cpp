@@ -144,6 +144,21 @@ void Tetris::lock() {
     spawnPiece();
 }
 
+void Tetris::findFullRows() {
+    full_rows = 0;
+    for (uint8_t r = 0; r < BOARD_ROWS; r++) {
+        bool full = true;
+        for (uint8_t c = 0; c < BOARD_COLS; c++) {
+            if (board[r][c] == 0) {
+                full = false;
+                break;
+            }
+        }
+        // turn the bit at position r to 1
+        if (full) full_rows |= (1UL << r);
+    }
+}
+
 void Tetris::draw(Adafruit_SSD1306& display) const {}
 
 void Tetris::spawnPiece() {
