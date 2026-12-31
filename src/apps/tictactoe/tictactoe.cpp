@@ -187,8 +187,8 @@ void TicTacToe::checkWin() {
             // +9 because it is the center
             win_x0 = cellX(a % 3) + 9;
             win_y0 = cellY(a / 3) + 9;
-            win_x1 = cellX(a % 3) + 9;
-            win_y1 = cellY(a / 3) + 9;
+            win_x1 = cellX(c % 3) + 9;
+            win_y1 = cellY(c / 3) + 9;
             return;
         }
     }
