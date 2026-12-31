@@ -134,9 +134,14 @@ void Tetris::lock() {
             // skip the non-occupied ones
             // it matters because otherwise it would overwrite stuff
             if (piece[row][col] == 0) continue;
+            // write it to the board
             board[piece_y + row][piece_x + col] = piece[row][col];
         }
     }
+
+    findFullRows();
+    removeFullRows();
+    spawnPiece();
 }
 
 void Tetris::draw(Adafruit_SSD1306& display) const {}
