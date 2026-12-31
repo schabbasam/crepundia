@@ -24,7 +24,11 @@ class Tetris : public App {
     bool new_best;  // only then high_score updates
 
     // playfield
-    uint8_t board[20][10];
+
+    static constexpr uint8_t BOARD_COLS = 12;
+    static constexpr uint8_t BOARD_ROWS = 15;
+
+    uint8_t board[BOARD_ROWS][BOARD_COLS];
     uint8_t piece[4][4];
     uint8_t next_piece[4][4];
     uint8_t rotation;
@@ -53,6 +57,9 @@ class Tetris : public App {
     bool canPlace(int8_t x, int8_t y, const uint8_t shape[4][4]) const;
     void rotate();
     void lock();
+
+    void stepDown();
+    void hardDrop();
 
     // draw things, draw() will pass down the display
     void drawBoard(Adafruit_SSD1306& display) const;
