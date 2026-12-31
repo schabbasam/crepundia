@@ -115,6 +115,30 @@ void TicTacToe::draw(Adafruit_SSD1306& display) const {
     if (status == Status::XWins || status == Status::OWins) {
         gfx::line(display, win_x0, win_y0, win_x1, win_y1, 2, win_progress);
     }
+
+    // right half with turn and win counts
+    display.setTextSize(1);
+    display.setTextColor(SSD1306_WHITE);
+
+    display.setCursor(68, 14);
+    if (status == Status::Playing) {
+        display.print(currentPlayer() == 1 ? "X" : "O");
+    } else if (status == Status::XWins) {
+        display.print("X wins!");
+    } else if (status == Status::OWins) {
+        display.print("O wins!");
+    } else {
+        display.print("draw");
+    }
+
+    // win counts
+    display.setCursor(68, 28);
+    display.print("X wins: ");
+    display.print(wins_x);
+
+    display.setCursor(68, 42);
+    display.print("O wins: ");
+    display.print(wins_o);
 }
 
 void TicTacToe::reset() {
