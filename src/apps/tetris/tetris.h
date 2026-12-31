@@ -29,14 +29,17 @@ class Tetris : public App {
     uint8_t next_piece[4][4];
     uint8_t rotation;
 
+    // index 0..6 for type
+    uint8_t piece_type, next_type;
+
     // must be signed because they might be negative
-    int8_t piece_x;
-    int8_t piece_y;
+    int8_t piece_x, piece_y;
 
     // bitmask for full rows
     uint32_t full_rows;
 
-    uint32_t drop_ms, move_ms, clear_ms;
+    // score increments each second
+    uint32_t drop_ms, move_ms, clear_ms, score_ms;
     int8_t move_dir;
 
     // functions
@@ -51,10 +54,12 @@ class Tetris : public App {
     void rotate();
     void lock();
 
-    // draw things
-    void drawBoard() const;
-    void drawShape(int8_t x, int8_t y, const uint8_t shape[4][4]) const;
-    void drawBlock(uint8_t x, uint8_t y) const;  // just a single square piece
-    void drawPanel() const;                      // score, next piece etc.
-    void drawOverlay() const;
+    // draw things, draw() will pass down the display
+    void drawBoard(Adafruit_SSD1306& display) const;
+    void drawShape(Adafruit_SSD1306& display, int8_t x, int8_t y,
+                   const uint8_t shape[4][4]) const;
+    void drawBlock(Adafruit_SSD1306& display, uint8_t x,
+                   uint8_t y) const;  // just a single square piece
+    void drawPanel(Adafruit_SSD1306& display) const;  // score, next piece etc.
+    void drawOverlay(Adafruit_SSD1306& display) const;
 };
