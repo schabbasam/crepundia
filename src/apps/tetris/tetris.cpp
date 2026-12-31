@@ -50,8 +50,6 @@ void Tetris::update(const InputManager& input, uint32_t delta_ms) {
     }
 
     // TODO down button drops quicker
-
-    uint8_t candidate = (rotation + 1) % 4;
 }
 
 void Tetris::draw(Adafruit_SSD1306& display) const {}
@@ -98,4 +96,33 @@ bool Tetris::canPlace(int8_t x, int8_t y, const uint8_t shape[4][4]) const {
         }
     }
     return true;
+}
+
+void Tetris::rotate() {
+    uint8_t candidate = (rotation + 1) % 4;
+    const uint8_t (*shape)[4] = PIECES[piece_type][candidate];
+
+    // offsets in case a shape collides with something and needs to move a bit
+    // they are in a specific order
+    static const int8_t offsets[6][2] = {{0, 0},  {-1, 0}, {1, 0},
+                                         {0, -1}, {-2, 0}, {2, 0}};
+
+    for (uint8_t i = 0; i < 6; i++) {
+        int8_t ox = piece_x + offsets[i][0];
+        int8_t oy = piece_y + offsets[i][1];
+
+        // check each offset
+        if (canPlace(ox, oy, shape)) {
+            piece_x = ox;
+            piece_y = oy;
+            rotation = candidate;
+
+            // copy new shape into piece
+            for (uint8_t r = 0; r < 4; r++)
+                for (uint8_t c = 0; c < 4; c++) piece[r][c] = shape[r][c];
+
+            return;
+        }
+        // if none fit, do nothing
+    }
 }
