@@ -11,8 +11,7 @@ class Tetris : public App {
 
     const char* title() const override { return "Tetris"; }
     const char* description() const override {
-        return "single player tetris game in portrait mode (please rotate the "
-               "device)";
+        return "classic single player game with falling blocks ";
     }
 
    private:

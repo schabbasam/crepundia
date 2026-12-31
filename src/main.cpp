@@ -8,6 +8,7 @@
 #include "apps/tests/buttontest/buttontest.h"
 #include "apps/tests/demo/demo.h"
 #include "apps/tests/movesquare/movesquare.h"
+#include "apps/tetris/tetris.h"
 #include "apps/tictactoe/tictactoe.h"
 #include "config.h"
 #include "shared/appmanager.h"
@@ -24,7 +25,9 @@ ButtonTest button_test;
 MoveSquare move_square;
 Demo demo;
 TicTacToe tictactoe;
-Menu menu(manager, home, button_test, move_square, demo, tictactoe);
+Tetris tetris;
+
+Menu menu(manager, home, button_test, move_square, demo, tictactoe, tetris);
 
 uint32_t last_ms = 0;
 
