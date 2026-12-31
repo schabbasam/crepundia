@@ -68,8 +68,8 @@ void Tetris::update(const InputManager& input, uint32_t delta_ms) {
             new_best = true;
         }
 
-        // every 30s the level rises (basically just gets faster)
-        level = 1 + score / 30;
+        // every 20s the level rises (basically just gets faster)
+        level = 1 + score / 20;
         if (level > 99) level = 99;  // capped at 99
     }
 
@@ -108,6 +108,23 @@ void Tetris::update(const InputManager& input, uint32_t delta_ms) {
             stepDown();
         }
     }
+}
+
+uint32_t Tetris::dropInterval() const { return 1000 - (9 * level); }
+
+void Tetris::stepDown() {
+    if (canPlace(piece_x, piece_y + 1, piece)) {
+        piece_y += 1;
+    } else {
+        lock();
+    }
+}
+
+void Tetris::hardDrop() {
+    while (canPlace(piece_x, piece_y + 1, piece)) {
+        piece_y += 1;
+    }
+    lock();
 }
 
 void Tetris::draw(Adafruit_SSD1306& display) const {}
