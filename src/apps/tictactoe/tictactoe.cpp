@@ -223,6 +223,6 @@ void TicTacToe::drawMark(Adafruit_SSD1306& display, uint8_t col, uint8_t row,
         gfx::line(display, cx + 5, cy - 5, cx - 5, cy + 5, 2, progress);
     } else {
         // circle for O
-        gfx::circle(display, cx, cy, 5, 2, progress);
+        gfx::circle(display, cx, cy, 7, 2, progress);
     }
 }
