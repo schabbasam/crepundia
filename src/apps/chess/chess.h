@@ -21,6 +21,8 @@ class Chess : public App {
 
     Status status = Status::Playing;
 
+    static uint8_t coord(uint8_t idx) { return idx * 8; }
+
     // the board will have values between -6..6, 0 = empty,
     // positive numbers are black, negative white
     int8_t board[64];

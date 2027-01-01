@@ -12,11 +12,11 @@ void Chess::draw(Adafruit_SSD1306& display) const {
 }
 
 void Chess::drawBoard(Adafruit_SSD1306& display) const {
-    for (uint8_t r = 8; r < 64; r += 8)
-        display.drawLine(r, 1, r, 63, SSD1306_WHITE);
-
-    for (uint8_t c = 8; c < 64; c += 8)
-        display.drawLine(1, c, 63, c, SSD1306_WHITE);
+    // 7 lines each, no frame because it can't fit
+    for (uint8_t i = 1; i < 8; i++) {
+        display.drawLine(coord(i), 0, coord(i), 63, SSD1306_WHITE);
+        display.drawLine(0, coord(i), 63, coord(i), SSD1306_WHITE);
+    }
 }
 
 void Chess::drawPiece(Adafruit_SSD1306& display, uint8_t square,
