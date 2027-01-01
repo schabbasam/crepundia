@@ -22,6 +22,8 @@ class Chess : public App {
     Status status = Status::Playing;
 
     static uint8_t coord(uint8_t idx) { return idx * 8; }
+    static constexpr uint8_t BACK_ROW[8]{Rook, Knight, Bishop, Queen,
+                                         King, Bishop, Knight, Rook};
 
     // the board will have values between -6..6, 0 = empty,
     // positive numbers are black, negative white
@@ -36,4 +38,7 @@ class Chess : public App {
     // drawing functions
     void drawBoard(Adafruit_SSD1306& display) const;
     void drawPiece(Adafruit_SSD1306& display, uint8_t sq, int8_t piece) const;
+
+    // logic functions
+    void resetBoard();
 };

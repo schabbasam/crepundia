@@ -3,20 +3,18 @@
 
 #include "pieces.h"
 
-void Chess::enter() {}
+void Chess::enter() { resetBoard(); }
 
-void Chess::draw(Adafruit_SSD1306& display) const {
-    drawBoard(display);
-    drawPiece(display, 3, -2);
-    drawPiece(display, 4, 2);
-}
+void Chess::draw(Adafruit_SSD1306& display) const { drawBoard(display); }
 
 void Chess::drawBoard(Adafruit_SSD1306& display) const {
     // 7 lines each, no frame because it can't fit
     for (uint8_t i = 1; i < 8; i++) {
-        display.drawLine(coord(i), 0, coord(i), 63, SSD1306_WHITE);
-        display.drawLine(0, coord(i), 63, coord(i), SSD1306_WHITE);
+        display.drawLine(coord(i), 1, coord(i), 63, SSD1306_WHITE);
+        display.drawLine(1, coord(i), 63, coord(i), SSD1306_WHITE);
     }
+
+    for (uint8_t s = 0; s < 64; s++) drawPiece(display, s, board[s]);
 }
 
 void Chess::drawPiece(Adafruit_SSD1306& display, uint8_t square,
@@ -30,9 +28,20 @@ void Chess::drawPiece(Adafruit_SSD1306& display, uint8_t square,
         display.drawBitmap(x, y, PIECE_BITMAPS[abs(piece)], 8, 8,
                            SSD1306_WHITE);
     } else {
-        display.fillRect(x, y, 8, 8, SSD1306_WHITE);
+        display.fillRect(x + 1, y + 1, 7, 7, SSD1306_WHITE);
         display.drawBitmap(x, y, PIECE_BITMAPS[abs(piece)], 8, 8,
                            SSD1306_BLACK);
+    }
+}
+
+void Chess::resetBoard() {
+    for (uint8_t s = 0; s < 64; s++) board[s] = Empty;
+
+    for (uint8_t col = 0; col < 8; col++) {
+        board[col] = BACK_ROW[col];
+        board[col + 8] = Pawn;
+        board[col + 56] = -BACK_ROW[col];
+        board[col + 48] = -Pawn;
     }
 }
 
