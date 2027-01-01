@@ -39,6 +39,7 @@ void Tetris::resetGame() {
 }
 
 void Tetris::enter() {
+    new_best = false;
     high_score = loadHighScore("tetris");
     resetGame();
 }
@@ -96,8 +97,12 @@ void Tetris::update(const InputManager& input, uint32_t delta_ms) {
         }
 
         // every 20s the level rises (basically just gets faster)
-        level = 1 + score / 20;
-        if (level > 99) level = 99;  // capped at 99
+        uint8_t lvl = 1 + score / 20;
+        if (lvl > 99) lvl = 99;  // capped at 99
+        // to prevent the level from passing 255 even before the cap,
+        // we first write the level in a temporary variable and assign it after
+        // validation
+        level = lvl;
     }
 
     // actual game controls
@@ -207,7 +212,7 @@ void Tetris::removeFullRows() {
     // zero out the leftover row on the top
     // (the rows from 0..write_row)
     for (int8_t r = 0; r <= write_row; r++)
-        for (int8_t c = 0; c <= BOARD_COLS; c++) board[r][c] = 0;
+        for (int8_t c = 0; c < BOARD_COLS; c++) board[r][c] = 0;
 
     full_rows = 0;
 }
