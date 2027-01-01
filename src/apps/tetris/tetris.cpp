@@ -38,6 +38,22 @@ void Tetris::exit() {
     if (new_best) saveHighScore("tetris", high_score);
 }
 
+void Tetris::draw(Adafruit_SSD1306& display) const {
+    drawBoard(display);  // divider, locked blocks, frame
+    drawShape(display, /* ... */);
+    drawPanel(display);    // score, level, next, high score
+    drawOverlay(display);  // only for paused and game over
+}
+
+void Tetris::drawBoard(Adafruit_SSD1306& display) const {}
+
+void Tetris::drawShape(Adafruit_SSD1306& display, int8_t x, int8_t y,
+                       const uint8_t shape[4][4]) const {}
+
+void Tetris::drawPanel(Adafruit_SSD1306& display) const {}
+
+void Tetris::drawOverlay(Adafruit_SSD1306& display) const {}
+
 void Tetris::update(const InputManager& input, uint32_t delta_ms) {
     if (status == Status::GameOver) {
         // restart with B
@@ -159,7 +175,31 @@ void Tetris::findFullRows() {
     }
 }
 
-void Tetris::draw(Adafruit_SSD1306& display) const {}
+void Tetris::removeFullRows() {
+    // write pointer starts at the bottom
+    int8_t write_row = BOARD_ROWS - 1;
+
+    // from bottom to top
+    for (int8_t r = BOARD_ROWS - 1; r >= 0; r--) {
+        // skip full rows
+        if (full_rows & (1UL << r)) continue;
+
+        // copy the row only if not already in place
+        if (write_row != r)
+            for (int8_t c = 0; c < BOARD_COLS; c++)
+                board[write_row][c] = board[r][c];
+
+        // next iteration is the row higher
+        write_row--;
+    }
+
+    // zero out the leftover row on the top
+    // (the rows from 0..write_row)
+    for (int8_t r = 0; r <= write_row; r++)
+        for (int8_t c = 0; c <= BOARD_COLS; c++) board[r][c] = 0;
+
+    full_rows = 0;
+}
 
 void Tetris::spawnPiece() {
     for (uint8_t r = 0; r < 4; r++) {
