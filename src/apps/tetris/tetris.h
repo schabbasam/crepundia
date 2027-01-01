@@ -18,11 +18,11 @@ class Tetris : public App {
    private:
     enum Status { Playing, Clearing, Paused, GameOver };
 
-    Status status;
+    Status status = Status::Playing;
 
     uint32_t score, high_score, lines;
     uint8_t level;
-    bool new_best;  // only then high_score updates
+    bool new_best = false;  // only then high_score updates
 
     // playfield
 

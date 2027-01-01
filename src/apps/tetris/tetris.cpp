@@ -6,6 +6,9 @@
 #include "shared/storage.h"
 
 void Tetris::resetGame() {
+    status = Status::Playing;
+
+    lines = 0;
     score = 0;
     level = 1;
 
@@ -26,7 +29,12 @@ void Tetris::resetGame() {
 
     // pick the first next piece
     next_type = esp_random() % 7;
-    // TODO select a random next_piece here?
+
+    // note: the rows and columns here are for the piece matrix
+    for (uint8_t r = 0; r < 4; r++)
+        for (uint8_t c = 0; c < 4; c++)
+            next_piece[r][c] = PIECES[next_type][0][r][c];
+
     spawnPiece();
 }
 
