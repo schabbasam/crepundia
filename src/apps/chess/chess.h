@@ -30,4 +30,8 @@ class Chess : public App {
 
     uint8_t cursor;   // 0..63
     int8_t selected;  // -1 = none, else 0..63
+
+    // drawing functions
+    void drawBoard(Adafruit_SSD1306& display) const;
+    void drawPiece(Adafruit_SSD1306& display) const;
 };
