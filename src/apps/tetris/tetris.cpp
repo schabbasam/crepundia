@@ -67,7 +67,22 @@ void Tetris::drawBoard(Adafruit_SSD1306& display) const {
 }
 
 void Tetris::drawShape(Adafruit_SSD1306& display, int8_t x, int8_t y,
-                       const uint8_t shape[4][4]) const {}
+                       const uint8_t shape[4][4]) const {
+    for (uint8_t r = 0; r < 4; r++)
+        for (uint8_t c = 0; c < 4; c++) {
+            // skip empty blocks
+            if (shape[r][c] == 0) continue;
+
+            int8_t bx = x + c;
+            int8_t by = y + r;
+
+            // check if the shape is out of board range
+            if (bx < 0 || bx >= BOARD_COLS) continue;
+            if (by < 0 || by >= BOARD_ROWS) continue;
+
+            drawBlock(display, cellX(bx), cellY(by));
+        }
+}
 
 void Tetris::drawPanel(Adafruit_SSD1306& display) const {}
 
