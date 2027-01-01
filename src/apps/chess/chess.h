@@ -13,4 +13,21 @@ class Chess : public App {
     const char* description() const override {
         return "two player chess, bot might be added later";
     }
+
+   private:
+    enum Status { Playing, Check, Checkmate, Stalemate };
+    // you can access them with numbers, empty = 0
+    enum Piece : uint8_t { Empty, Pawn, Knight, Bishop, Rook, Queen, King };
+
+    Status status = Status::Playing;
+
+    // the board will have values between -6..6, 0 = empty,
+    // positive numbers are black, negative white
+    int8_t board[64];
+
+    // better than naming it just turn and guess what was what
+    bool white_turn;
+
+    uint8_t cursor;   // 0..63
+    int8_t selected;  // -1 = none, else 0..63
 };
