@@ -1,7 +1,6 @@
 
 #include "tetris.h"
 
-#include "config.h"
 #include "pieces.h"
 #include "shared/gfx.h"
 #include "shared/storage.h"
