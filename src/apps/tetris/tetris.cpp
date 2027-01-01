@@ -84,7 +84,34 @@ void Tetris::drawShape(Adafruit_SSD1306& display, int8_t x, int8_t y,
         }
 }
 
-void Tetris::drawPanel(Adafruit_SSD1306& display) const {}
+void Tetris::drawPanel(Adafruit_SSD1306& display) const {
+    display.setTextSize(1);
+    display.setTextColor(SSD1306_WHITE);
+
+    // the three values
+    display.setCursor(84, 0);
+    display.print("SCORE: ");
+    display.print(score);
+
+    display.setCursor(84, 9);
+    display.print("LEVEL: ");
+    display.print(level);
+
+    display.setCursor(84, 18);
+    display.print("HI:    ");
+    display.print(high_score);
+
+    // next block
+    display.setCursor(84, 33);
+    display.print("NEXT BLOCK");
+
+    for (uint8_t r = 0; r < 4; r++)
+        for (uint8_t c = 0; c < 4; c++)
+            if (next_piece[r][c] != 0)
+                // position (88, 43)
+                display.fillRect(88 + c * CELL, 43 + r * CELL, BLOCK, BLOCK,
+                                 SSD1306_WHITE);
+}
 
 void Tetris::drawOverlay(Adafruit_SSD1306& display) const {}
 
