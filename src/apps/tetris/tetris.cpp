@@ -90,20 +90,20 @@ void Tetris::drawPanel(Adafruit_SSD1306& display) const {
 
     // the three values
     display.setCursor(84, 0);
-    display.print("SCORE: ");
+    display.print("S: ");
     display.print(score);
 
     display.setCursor(84, 9);
-    display.print("LEVEL: ");
+    display.print("L: ");
     display.print(level);
 
     display.setCursor(84, 18);
-    display.print("HI:    ");
+    display.print("HI:");
     display.print(high_score);
 
     // next block
     display.setCursor(84, 33);
-    display.print("NEXT BLOCK");
+    display.print("NEXT");
 
     for (uint8_t r = 0; r < 4; r++)
         for (uint8_t c = 0; c < 4; c++)
@@ -128,6 +128,7 @@ void Tetris::drawOverlay(Adafruit_SSD1306& display) const {
     } else {
         // the other case got to be GameOver
         display.fillRect(8, 16, 64, 28, SSD1306_BLACK);
+        display.drawRect(8, 16, 64, 28, SSD1306_WHITE);
 
         display.setCursor(13, 20);
         display.print("GAME OVER");
