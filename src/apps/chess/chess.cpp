@@ -14,7 +14,34 @@ void Chess::drawBoard(Adafruit_SSD1306& display) const {
         display.drawLine(1, coord(i), 63, coord(i), SSD1306_WHITE);
     }
 
-    for (uint8_t s = 0; s < 64; s++) drawPiece(display, s, board[s]);
+    for (uint8_t s = 0; s < 64; s++) {
+        drawPiece(display, s, board[s]);
+        drawIndicator(display, s);
+    };
+}
+
+static void actuallyDrawIndicator(Adafruit_SSD1306& display, uint8_t row,
+                                  uint8_t col, uint16_t color) {
+    uint8_t x = col * 8;
+    uint8_t y = row * 8;
+
+    display.drawPixel(x + 6, y + 1, color);
+    display.drawPixel(x + 7, y + 1, color);
+    display.drawPixel(x + 7, y + 2, color);
+}
+
+void Chess::drawIndicator(Adafruit_SSD1306& display, uint8_t square) const {
+    uint8_t row = square / 8;
+    uint8_t col = square % 8;
+    bool is_black = (row + col) % 2 != 0;
+
+    if (!is_black) return;
+
+    if (board[square] > 0) {
+        actuallyDrawIndicator(display, row, col, SSD1306_BLACK);
+    } else {
+        actuallyDrawIndicator(display, row, col, SSD1306_WHITE);
+    }
 }
 
 void Chess::drawPiece(Adafruit_SSD1306& display, uint8_t square,

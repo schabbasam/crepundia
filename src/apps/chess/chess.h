@@ -38,6 +38,7 @@ class Chess : public App {
     // drawing functions
     void drawBoard(Adafruit_SSD1306& display) const;
     void drawPiece(Adafruit_SSD1306& display, uint8_t sq, int8_t piece) const;
+    void drawIndicator(Adafruit_SSD1306& display, uint8_t sq) const;
 
     // logic functions
     void resetBoard();
