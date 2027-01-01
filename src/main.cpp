@@ -3,6 +3,7 @@
 #include <Arduino.h>
 #include <Wire.h>
 
+#include "apps/chess/chess.h"
 #include "apps/home/home.h"
 #include "apps/menu/menu.h"
 #include "apps/tests/buttontest/buttontest.h"
@@ -26,8 +27,10 @@ MoveSquare move_square;
 Demo demo;
 TicTacToe tictactoe;
 Tetris tetris;
+Chess chess;
 
-Menu menu(manager, home, button_test, move_square, demo, tictactoe, tetris);
+Menu menu(manager, home, button_test, move_square, demo, tictactoe, tetris,
+          chess);
 
 uint32_t last_ms = 0;
 

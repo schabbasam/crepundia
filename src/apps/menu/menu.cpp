@@ -5,9 +5,9 @@
 
 // initializer list: all apps in the array and the manager get initialized
 Menu::Menu(AppManager& manager, App& home, App& button_test, App& move_square,
-           App& demo, App& tictactoe, App& tetris)
-    : manager(manager),
-      apps{&home, &button_test, &move_square, &demo, &tictactoe, &tetris} {}
+           App& demo, App& tictactoe, App& tetris, App& chess)
+    : manager(manager), apps{&home,      &button_test, &move_square, &demo,
+                             &tictactoe, &tetris,      &chess} {}
 
 void Menu::update(const InputManager& input, uint32_t delta_ms) {
     if (input.justPressed(Button::RIGHT)) {
