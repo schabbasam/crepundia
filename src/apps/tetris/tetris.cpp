@@ -15,6 +15,7 @@ void Tetris::resetGame() {
     score_ms = 0;
     drop_ms = 0;
     move_ms = 0;
+    side_ms = 0;
 
     rotation = 0;
     piece_x = (BOARD_COLS - 4) / 2;  // centers the 4x4 matrix
@@ -182,14 +183,26 @@ void Tetris::update(const InputManager& input, uint32_t delta_ms) {
     }
 
     // actual game controls
-    if (input.justPressed(Button::RIGHT) &&
-        canPlace(piece_x + 1, piece_y, piece)) {
-        piece_x += 1;
+    if (input.pressed(Button::RIGHT) || input.pressed(Button::LEFT)) {
+        int8_t dir = input.pressed(Button::LEFT) ? -1 : 1;
+
+        // if just pressed, immediatly move
+        if (input.justPressed(Button::RIGHT) ||
+            input.justPressed(Button::LEFT)) {
+            side_ms = 0;
+            if (canPlace(piece_x + dir, piece_y, piece)) piece_x += dir;
+        } else {
+            // if pressed and held, move at an interval
+            side_ms += delta_ms;
+            if (side_ms >= 90) {
+                side_ms = 0;
+                if (canPlace(piece_x + dir, piece_y, piece)) piece_x += dir;
+            }
+        }
+    } else {
+        side_ms = 0;
     }
-    if (input.justPressed(Button::LEFT) &&
-        canPlace(piece_x - 1, piece_y, piece)) {
-        piece_x -= 1;
-    }
+
     // rotate already has the 'error' handling
     if (input.justPressed(Button::UP)) rotate();
     if (input.justPressed(Button::A)) {

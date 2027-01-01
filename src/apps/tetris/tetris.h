@@ -60,7 +60,7 @@ class Tetris : public App {
     uint32_t full_rows;
 
     // score increments each second
-    uint32_t drop_ms, move_ms, clear_ms, score_ms;
+    uint32_t drop_ms, move_ms, side_ms, score_ms;
     int8_t move_dir;
 
     // functions
