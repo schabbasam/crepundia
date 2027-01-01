@@ -28,6 +28,12 @@ class Tetris : public App {
     static constexpr uint8_t BOARD_COLS = 12;
     static constexpr uint8_t BOARD_ROWS = 15;
 
+    static constexpr uint8_t FRAME_PAD = 1;
+    static constexpr uint8_t PANEL_GAP = 2;
+
+    static constexpr uint8_t TEXT_W = 6;
+    static constexpr uint8_t TEXT_H = 8;
+
     uint8_t board[BOARD_ROWS][BOARD_COLS];
     uint8_t piece[4][4];
     uint8_t next_piece[4][4];

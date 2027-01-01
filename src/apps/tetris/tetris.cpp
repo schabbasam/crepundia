@@ -1,7 +1,9 @@
 
 #include "tetris.h"
 
+#include "config.h"
 #include "pieces.h"
+#include "shared/gfx.h"
 #include "shared/storage.h"
 
 void Tetris::resetGame() {
@@ -40,12 +42,14 @@ void Tetris::exit() {
 
 void Tetris::draw(Adafruit_SSD1306& display) const {
     drawBoard(display);  // divider, locked blocks, frame
-    drawShape(display, /* ... */);
+    drawShape(display, piece_x, piece_y, piece);
     drawPanel(display);    // score, level, next, high score
     drawOverlay(display);  // only for paused and game over
 }
 
-void Tetris::drawBoard(Adafruit_SSD1306& display) const {}
+void Tetris::drawBoard(Adafruit_SSD1306& display) const {
+    gfx::line(display, 62, 0, 62, 63, 1, 1);
+}
 
 void Tetris::drawShape(Adafruit_SSD1306& display, int8_t x, int8_t y,
                        const uint8_t shape[4][4]) const {}
