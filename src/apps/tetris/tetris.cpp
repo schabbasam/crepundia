@@ -17,7 +17,7 @@ void Tetris::resetGame() {
     move_ms = 0;
 
     rotation = 0;
-    piece_x = 4;
+    piece_x = (BOARD_COLS - 4) / 2;  // centers the 4x4 matrix
     piece_y = 0;
 
     // reset each field on the board
@@ -56,7 +56,14 @@ void Tetris::draw(Adafruit_SSD1306& display) const {
 }
 
 void Tetris::drawBoard(Adafruit_SSD1306& display) const {
-    gfx::line(display, 62, 0, 62, 63, 1, 1);
+    // seperator line
+    // gfx::line is overkill because it isn't animated
+    display.drawLine(81, 0, 81, 63, SSD1306_WHITE);
+
+    // draw locked blocks
+    for (uint8_t r = 0; r < BOARD_ROWS; r++)
+        for (uint8_t c = 0; c < BOARD_COLS; c++)
+            if (board[r][c] != 0) drawBlock(display, cellX(c), cellY(r));
 }
 
 void Tetris::drawShape(Adafruit_SSD1306& display, int8_t x, int8_t y,
@@ -65,6 +72,10 @@ void Tetris::drawShape(Adafruit_SSD1306& display, int8_t x, int8_t y,
 void Tetris::drawPanel(Adafruit_SSD1306& display) const {}
 
 void Tetris::drawOverlay(Adafruit_SSD1306& display) const {}
+
+void Tetris::drawBlock(Adafruit_SSD1306& display, uint8_t x, uint8_t y) const {
+    display.fillRect(x, y, BLOCK, BLOCK, SSD1306_WHITE);
+}
 
 void Tetris::update(const InputManager& input, uint32_t delta_ms) {
     if (status == Status::GameOver) {
