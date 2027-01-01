@@ -113,7 +113,29 @@ void Tetris::drawPanel(Adafruit_SSD1306& display) const {
                                  SSD1306_WHITE);
 }
 
-void Tetris::drawOverlay(Adafruit_SSD1306& display) const {}
+void Tetris::drawOverlay(Adafruit_SSD1306& display) const {
+    // the overlay, only shows if game over or paused
+    if (status == Status::Playing || status == Status::Clearing) return;
+
+    display.setTextSize(1);
+    display.setTextColor(SSD1306_WHITE);
+
+    if (status == Status::Paused) {
+        display.fillRect(8, 22, 64, 16, SSD1306_BLACK);
+        display.drawRect(8, 22, 64, 16, SSD1306_WHITE);
+        display.setCursor(22, 26);
+        display.print("PAUSED");
+    } else {
+        // the other case got to be GameOver
+        display.fillRect(8, 16, 64, 28, SSD1306_BLACK);
+
+        display.setCursor(13, 20);
+        display.print("GAME OVER");
+
+        display.setCursor(19, 33);
+        display.print("press B");
+    }
+}
 
 void Tetris::drawBlock(Adafruit_SSD1306& display, uint8_t x, uint8_t y) const {
     display.fillRect(x, y, BLOCK, BLOCK, SSD1306_WHITE);
