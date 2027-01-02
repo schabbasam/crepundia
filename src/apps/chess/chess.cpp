@@ -20,28 +20,16 @@ void Chess::drawBoard(Adafruit_SSD1306& display) const {
     };
 }
 
-static void actuallyDrawIndicator(Adafruit_SSD1306& display, uint8_t row,
-                                  uint8_t col, uint16_t color) {
-    uint8_t x = col * 8;
-    uint8_t y = row * 8;
-
-    display.drawPixel(x + 6, y + 1, color);
-    display.drawPixel(x + 7, y + 1, color);
-    display.drawPixel(x + 7, y + 2, color);
-}
-
 void Chess::drawIndicator(Adafruit_SSD1306& display, uint8_t square) const {
+    // field has to be empty
+    if (board[square] != 0) return;
+
     uint8_t row = square / 8;
     uint8_t col = square % 8;
     bool is_black = (row + col) % 2 != 0;
 
-    if (!is_black) return;
-
-    if (board[square] > 0) {
-        actuallyDrawIndicator(display, row, col, SSD1306_BLACK);
-    } else {
-        actuallyDrawIndicator(display, row, col, SSD1306_WHITE);
-    }
+    if (is_black)
+        display.drawBitmap(col * 8, row * 8, EMPTY_BLACK, 8, 8, SSD1306_WHITE);
 }
 
 void Chess::drawPiece(Adafruit_SSD1306& display, uint8_t square,
