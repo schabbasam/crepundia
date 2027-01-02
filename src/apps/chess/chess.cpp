@@ -85,7 +85,13 @@ void Chess::resetBoard() {
 void Chess::update(const InputManager& input, uint32_t delta_ms) {
     ring_ms += delta_ms;
 
-    // cursor movement
-    if (input.justPressed(Button::UP) && cursor >= 8) cursor -= 8;
-    if (input.justPressed(Button::DOWN) && cursor <= 56) cursor += 8;
+    // cursor movement, wraps if out of bounds
+    if (input.justPressed(Button::UP))
+        cursor = (cursor < 8) ? cursor + 56 : cursor - 8;
+    if (input.justPressed(Button::DOWN))
+        cursor = (cursor >= 56) ? cursor - 56 : cursor + 8;
+    if (input.justPressed(Button::LEFT))
+        cursor = (cursor % 8 == 0) ? cursor + 7 : cursor - 1;
+    if (input.justPressed(Button::RIGHT))
+        cursor = (cursor % 8 == 7) ? cursor - 7 : cursor + 1;
 }
