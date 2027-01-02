@@ -25,6 +25,8 @@ class Chess : public App {
     static constexpr uint8_t BACK_ROW[8]{Rook, Knight, Bishop, Queen,
                                          King, Bishop, Knight, Rook};
 
+    void reset();
+
     // the board will have values between -6..6, 0 = empty,
     // positive numbers are black, negative white
     int8_t board[64];
@@ -35,10 +37,14 @@ class Chess : public App {
     uint8_t cursor;   // 0..63
     int8_t selected;  // -1 = none, else 0..63
 
+    // animation values
+    uint32_t ring_ms;
+
     // drawing functions
     void drawBoard(Adafruit_SSD1306& display) const;
     void drawPiece(Adafruit_SSD1306& display, uint8_t sq, int8_t piece) const;
     void drawIndicator(Adafruit_SSD1306& display, uint8_t sq) const;
+    void drawCursor(Adafruit_SSD1306& display) const;
 
     // logic functions
     void resetBoard();

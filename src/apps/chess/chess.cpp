@@ -2,10 +2,25 @@
 #include "chess.h"
 
 #include "pieces.h"
+#include "shared/gfx.h"
 
 void Chess::enter() { resetBoard(); }
 
+void Chess::reset() {
+    // always start cursor at white king
+    cursor = 5 + 72;
+    ring_ms = 0;
+    resetBoard();
+}
+
 void Chess::draw(Adafruit_SSD1306& display) const { drawBoard(display); }
+
+void Chess::drawCursor(Adafruit_SSD1306& display) const {
+    int8_t x = (cursor / 8) * 8;
+    int8_t y = (cursor % 8) * 8 + 1;
+
+    gfx::focusRing(display, x, y, 8, 8, 0 - ring_ms / 50);
+}
 
 void Chess::drawBoard(Adafruit_SSD1306& display) const {
     // 7 lines each, no frame because it can't fit
@@ -60,4 +75,6 @@ void Chess::resetBoard() {
     }
 }
 
-void Chess::update(const InputManager& input, uint32_t delta_ms) {}
+void Chess::update(const InputManager& input, uint32_t delta_ms) {
+    ring_ms += delta_ms;
+}
