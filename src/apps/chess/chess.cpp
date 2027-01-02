@@ -8,18 +8,21 @@ void Chess::enter() { resetBoard(); }
 
 void Chess::reset() {
     // always start cursor at white king
-    cursor = 5 + 72;
+    cursor = 60;
     ring_ms = 0;
     resetBoard();
 }
 
-void Chess::draw(Adafruit_SSD1306& display) const { drawBoard(display); }
+void Chess::draw(Adafruit_SSD1306& display) const {
+    // drawBoard(display);
+    drawCursor(display);
+}
 
 void Chess::drawCursor(Adafruit_SSD1306& display) const {
-    int8_t x = (cursor / 8) * 8;
-    int8_t y = (cursor % 8) * 8 + 1;
+    int8_t x = (cursor % 8) * 8;
+    int8_t y = (cursor / 8) * 8 + 1;
 
-    gfx::focusRing(display, x, y, 8, 8, 0 - ring_ms / 50);
+    gfx::focusRing(display, 16, 16, 8, 8, 0 - ring_ms / 50);
 }
 
 void Chess::drawBoard(Adafruit_SSD1306& display) const {
@@ -33,6 +36,10 @@ void Chess::drawBoard(Adafruit_SSD1306& display) const {
         drawPiece(display, s, board[s]);
         drawIndicator(display, s);
     };
+
+    // borders left and right
+    display.drawLine(0, 1, 0, 63, SSD1306_WHITE);
+    display.drawLine(64, 1, 64, 63, SSD1306_WHITE);
 }
 
 void Chess::drawIndicator(Adafruit_SSD1306& display, uint8_t square) const {
