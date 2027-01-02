@@ -89,6 +89,9 @@ void focusRing(Adafruit_SSD1306& display, int16_t x, int16_t y, int16_t width,
     // starts at 0, but adds up across all 4 loops
     uint16_t index = 0;
 
+    // black rectangle to make the gaps actually visible
+    display.drawRect(x, y, width, height, SSD1306_BLACK);
+
     // the dashed border should rotate clock wise
 
     // top edge left to right

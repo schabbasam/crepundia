@@ -14,15 +14,15 @@ void Chess::reset() {
 }
 
 void Chess::draw(Adafruit_SSD1306& display) const {
-    // drawBoard(display);
+    drawBoard(display);
     drawCursor(display);
 }
 
 void Chess::drawCursor(Adafruit_SSD1306& display) const {
     int8_t x = (cursor % 8) * 8;
-    int8_t y = (cursor / 8) * 8 + 1;
+    int8_t y = (cursor / 8) * 8;
 
-    gfx::focusRing(display, 16, 16, 8, 8, 0 - ring_ms / 50);
+    gfx::focusRing(display, x, y, 9, 9, 0 - ring_ms / 50);
 }
 
 void Chess::drawBoard(Adafruit_SSD1306& display) const {
@@ -84,4 +84,8 @@ void Chess::resetBoard() {
 
 void Chess::update(const InputManager& input, uint32_t delta_ms) {
     ring_ms += delta_ms;
+
+    // cursor movement
+    if (input.justPressed(Button::UP) && cursor >= 8) cursor -= 8;
+    if (input.justPressed(Button::DOWN) && cursor <= 56) cursor += 8;
 }
