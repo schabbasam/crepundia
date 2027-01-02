@@ -55,4 +55,5 @@ class Chess : public App {
     void resetBoard();
     bool shouldMove(bool justPressed, bool pressed, uint8_t dir,
                     uint32_t delta_ms);
+    void move();
 };

@@ -121,7 +121,7 @@ bool Chess::shouldMove(bool justPressed, bool pressed, uint8_t dir,
 void Chess::update(const InputManager& input, uint32_t delta_ms) {
     ring_ms += delta_ms;
 
-    // cursor movement, wraps if out of bounds
+    // cursor movement, wraps if out of bounds and hold to repeat
     if (shouldMove(input.justPressed(Button::UP), input.pressed(Button::UP), UP,
                    delta_ms))
         cursor = (cursor < 8) ? cursor + 56 : cursor - 8;
@@ -137,4 +137,19 @@ void Chess::update(const InputManager& input, uint32_t delta_ms) {
     if (shouldMove(input.justPressed(Button::RIGHT),
                    input.pressed(Button::RIGHT), RIGHT, delta_ms))
         cursor = (cursor % 8 == 7) ? cursor - 7 : cursor + 1;
+
+    // select with A or C
+    if (input.justPressed(Button::A) || input.justPressed(Button::C)) {
+        // select if nothing selected, else move
+        if (selected < 0) {
+            selected = cursor;
+        } else {
+            move();
+        }
+    }
+
+    // cancel select with B
+    if (input.justPressed(Button::B)) selected = -1;
 }
+
+void Chess::move() {}
