@@ -19,6 +19,8 @@ class Chess : public App {
     // you can access them with numbers, empty = 0
     enum Piece : uint8_t { Empty, Pawn, Knight, Bishop, Rook, Queen, King };
 
+    enum Direction : uint8_t { UP, RIGHT, DOWN, LEFT };
+
     Status status = Status::Playing;
 
     static uint8_t coord(uint8_t idx) { return idx * 8; }
@@ -37,8 +39,10 @@ class Chess : public App {
     uint8_t cursor;   // 0..63
     int8_t selected;  // -1 = none, else 0..63
 
-    // animation values
+    // animation and movement values
     uint32_t ring_ms;
+    uint32_t move_ms[4] = {};
+    bool repeating[4] = {};
 
     // drawing functions
     void drawBoard(Adafruit_SSD1306& display) const;
@@ -48,4 +52,6 @@ class Chess : public App {
 
     // logic functions
     void resetBoard();
+    bool shouldMove(bool justPressed, bool pressed, uint8_t dir,
+                    uint32_t delta_ms);
 };

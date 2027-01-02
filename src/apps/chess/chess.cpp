@@ -22,6 +22,7 @@ void Chess::drawCursor(Adafruit_SSD1306& display) const {
     int8_t x = (cursor % 8) * 8;
     int8_t y = (cursor / 8) * 8;
 
+    // speed 20Hz
     gfx::focusRing(display, x, y, 9, 9, 0 - ring_ms / 50);
 }
 
@@ -80,6 +81,41 @@ void Chess::resetBoard() {
         board[col + 56] = -BACK_ROW[col];
         board[col + 48] = -Pawn;
     }
+}
+
+bool Chess::shouldMove(bool justPressed, bool pressed, uint8_t dir,
+                       uint32_t delta_ms) {
+    constexpr uint16_t INIT_DELAY = 300;
+    constexpr uint16_t REPEAT_INTERVAL = 70;
+
+    // immediatly move, no repeat yet
+    if (justPressed) {
+        move_ms[dir] = 0;
+        repeating[dir] = false;
+        return true;
+    }
+
+    // reset and don't move
+    if (!pressed) {
+        move_ms[dir] = 0;
+        repeating[dir] = false;
+        return false;
+    }
+
+    // if it is pressed
+    move_ms[dir] += delta_ms;
+
+    uint16_t treshhold = repeating[dir] ? REPEAT_INTERVAL : INIT_DELAY;
+
+    // after a certain treshhold, repeat and move
+    if (move_ms[dir] >= treshhold) {
+        move_ms[dir] -= treshhold;
+        repeating[dir] = true;
+        return true;
+    }
+
+    // if pressed but didn't surpass treshhold
+    return false;
 }
 
 void Chess::update(const InputManager& input, uint32_t delta_ms) {
