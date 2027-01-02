@@ -19,7 +19,8 @@ class Chess : public App {
     // you can access them with numbers, empty = 0
     enum Piece : uint8_t { Empty, Pawn, Knight, Bishop, Rook, Queen, King };
 
-    enum Direction : uint8_t { UP, RIGHT, DOWN, LEFT };
+    // same as in Button enum in input.h
+    enum Direction : uint8_t { UP, DOWN, LEFT, RIGHT };
 
     Status status = Status::Playing;
 

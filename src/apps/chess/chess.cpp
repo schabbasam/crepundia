@@ -4,7 +4,7 @@
 #include "pieces.h"
 #include "shared/gfx.h"
 
-void Chess::enter() { resetBoard(); }
+void Chess::enter() { reset(); }
 
 void Chess::reset() {
     // always start cursor at white king
@@ -122,12 +122,19 @@ void Chess::update(const InputManager& input, uint32_t delta_ms) {
     ring_ms += delta_ms;
 
     // cursor movement, wraps if out of bounds
-    if (input.justPressed(Button::UP))
+    if (shouldMove(input.justPressed(Button::UP), input.pressed(Button::UP), UP,
+                   delta_ms))
         cursor = (cursor < 8) ? cursor + 56 : cursor - 8;
-    if (input.justPressed(Button::DOWN))
+
+    if (shouldMove(input.justPressed(Button::DOWN), input.pressed(Button::DOWN),
+                   DOWN, delta_ms))
         cursor = (cursor >= 56) ? cursor - 56 : cursor + 8;
-    if (input.justPressed(Button::LEFT))
+
+    if (shouldMove(input.justPressed(Button::LEFT), input.pressed(Button::LEFT),
+                   LEFT, delta_ms))
         cursor = (cursor % 8 == 0) ? cursor + 7 : cursor - 1;
-    if (input.justPressed(Button::RIGHT))
+
+    if (shouldMove(input.justPressed(Button::RIGHT),
+                   input.pressed(Button::RIGHT), RIGHT, delta_ms))
         cursor = (cursor % 8 == 7) ? cursor - 7 : cursor + 1;
 }
