@@ -9,6 +9,7 @@ void Chess::enter() { reset(); }
 void Chess::reset() {
     // always start cursor at white king
     cursor = 60;
+    selected = -1;
     ring_ms = 0;
     resetBoard();
 }

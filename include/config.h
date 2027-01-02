@@ -15,5 +15,5 @@ constexpr uint8_t WIDTH = 128;
 constexpr uint8_t HEIGHT = 64;
 constexpr uint8_t SDA_PIN = 0;
 constexpr uint8_t SCL_PIN = 4;
-constexpr uint8_t RESET_PIN = -1;  // -1 = no pin
+constexpr int8_t RESET_PIN = -1;  // -1 = no pin
 constexpr uint8_t SCREEN_ADDR = 0x3C;
