@@ -25,6 +25,9 @@ class Chess : public App {
     Status status = Status::Playing;
 
     static uint8_t coord(uint8_t idx) { return idx * 8; }
+    static uint8_t coordX(uint8_t idx) { return (idx % 8) * 8; }
+    static uint8_t coordY(uint8_t idx) { return (idx / 8) * 8; }
+
     static constexpr uint8_t BACK_ROW[8]{Rook, Knight, Bishop, Queen,
                                          King, Bishop, Knight, Rook};
 

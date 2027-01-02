@@ -19,11 +19,12 @@ void Chess::draw(Adafruit_SSD1306& display) const {
 }
 
 void Chess::drawCursor(Adafruit_SSD1306& display) const {
-    int8_t x = (cursor % 8) * 8;
-    int8_t y = (cursor / 8) * 8;
+    gfx::focusRing(display, coordX(cursor), coordY(cursor), 9, 9,
+                   0 - ring_ms / 50);
 
-    // speed 20Hz
-    gfx::focusRing(display, x, y, 9, 9, 0 - ring_ms / 50);
+    if (selected < 0) return;
+    gfx::focusRing(display, coordX(selected), coordY(selected), 9, 9,
+                   0 - ring_ms / 50);
 }
 
 void Chess::drawBoard(Adafruit_SSD1306& display) const {
